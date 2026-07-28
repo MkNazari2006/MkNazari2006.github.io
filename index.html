@@ -3,1851 +3,1135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جزوه جامع مدیریت — شب امتحان</title>
+<title>جزوه مرور سریع فیزیولوژی پزشکی</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f3ecdc;
-    --bg-2:#ece3cd;
-    --paper:#fffdf7;
-    --paper-soft:#fbf6e9;
-    --ink:#241f1a;
-    --ink-soft:#5b5346;
-    --ink-faint:#8a8071;
-    --rule:#dccfa9;
-    --rule-soft:#e7dcc0;
-    --maroon:#7a2331;
-    --maroon-dark:#54121c;
-    --maroon-soft:#f4e2e0;
-    --teal:#1c4a54;
-    --teal-soft:#e1eeed;
-    --gold:#a97b2f;
-    --gold-soft:#f4e9d1;
-    --green:#2e6b4f;
-    --green-soft:#e2efe4;
-    --red:#9c3b3b;
-    --red-soft:#f6e4e0;
-    --shadow: 0 10px 30px -12px rgba(60,40,20,.25);
-    --radius: 14px;
-  }
+:root{
+  --bg:#f6f3ec;
+  --paper:#fffdf9;
+  --ink:#22201b;
+  --sub:#6b6558;
+  --line:#e4ddca;
+  --line-strong:#cfc6a8;
+  --accent:#a6402c;
+  --accent-soft:#f1ded4;
+  --gold:#a9822f;
+  --gold-soft:#f4ecd4;
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:
-      radial-gradient(1200px 700px at 90% -10%, #f8f1de 0%, transparent 60%),
-      radial-gradient(1000px 600px at -10% 10%, #f7efd9 0%, transparent 55%),
-      var(--bg);
-    color:var(--ink);
-    font-family:'Vazirmatn', sans-serif;
-    line-height:1.9;
-    font-size:16px;
-  }
+  --c-sel:#5b6b8c; --c-sel-soft:#e7eaf3;
+  --c-mus:#7a5230; --c-mus-soft:#f0e3d2;
+  --c-hrt:#a6402c; --c-hrt-soft:#f6ddd6;
+  --c-cir:#8a3b52; --c-cir-soft:#f2dde3;
+  --c-dig:#5c7a3d; --c-dig-soft:#e6ecdb;
+  --c-res:#2f7a72; --c-res-soft:#dcece9;
+  --c-kid:#3a6b8a; --c-kid-soft:#dde9f0;
+  --c-gla:#7c5ba6; --c-gla-soft:#e9e0f2;
+  --c-nrv:#a67c2f; --c-nrv-soft:#f3ead2;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  line-height:1.85; font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:'JetBrains Mono','Vazirmatn',monospace; direction:ltr; display:inline-block;}
+.wrap{max-width:980px; margin:0 auto; padding:0 22px 80px;}
 
-  ::selection{ background:var(--gold-soft); color:var(--maroon-dark); }
+/* ===== Cover ===== */
+.cover{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(166,64,44,0.10), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(58,107,138,0.10), transparent 40%),
+    var(--paper);
+  border-bottom:3px solid var(--ink);
+  padding:56px 22px 40px;
+}
+.cover-inner{max-width:980px; margin:0 auto;}
+.eyebrow{
+  font-size:12.5px; letter-spacing:.5px; color:var(--accent); font-weight:700;
+  border:1px solid var(--accent); display:inline-block; padding:4px 12px; border-radius:100px;
+  margin-bottom:18px;
+}
+.cover h1{font-size:clamp(28px,5vw,44px); margin:0 0 10px; font-weight:800; letter-spacing:-.5px;}
+.cover p.lead{color:var(--sub); font-size:16px; max-width:640px; margin:0 0 28px;}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  font-size:13px; font-weight:600; padding:7px 14px; border-radius:8px; border:1px solid var(--line-strong);
+  background:var(--paper); cursor:pointer; text-decoration:none; color:var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.chip:hover{transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.08);}
 
-  /* ---------- Top banner ---------- */
-  .hero{
-    position:relative;
-    padding:56px 24px 70px;
-    text-align:center;
-    background:
-      linear-gradient(180deg, rgba(122,35,49,.06), transparent 70%);
-    border-bottom:1px solid var(--rule);
-    overflow:hidden;
-  }
-  .hero::before, .hero::after{
-    content:"";
-    position:absolute;
-    top:0; bottom:0;
-    width:26px;
-    background-image:repeating-linear-gradient(0deg, var(--gold) 0 2px, transparent 2px 18px);
-    opacity:.35;
-  }
-  .hero::before{ right:0; }
-  .hero::after{ left:0; }
-  .hero-eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    font-size:13px;
-    letter-spacing:.12em;
-    color:var(--maroon);
-    background:var(--maroon-soft);
-    border:1px solid #e6c9c9;
-    padding:6px 16px;
-    border-radius:999px;
-    font-weight:600;
-  }
-  .hero h1{
-    font-size:clamp(30px, 5vw, 48px);
-    font-weight:900;
-    margin:22px 0 10px;
-    color:var(--maroon-dark);
-    letter-spacing:-0.01em;
-  }
-  .hero p.sub{
-    color:var(--ink-soft);
-    font-size:17px;
-    max-width:640px;
-    margin:0 auto;
-  }
-  .hero .rule-orn{
-    width:220px;
-    height:14px;
-    margin:26px auto 0;
-    position:relative;
-  }
-  .hero .rule-orn::before{
-    content:"";
-    position:absolute; inset:0;
-    top:6px;
-    border-top:2px solid var(--gold);
-  }
-  .hero .rule-orn::after{
-    content:"◆";
-    position:absolute;
-    top:-8px; left:50%;
-    transform:translateX(50%);
-    color:var(--gold);
-    background:var(--bg);
-    padding:0 10px;
-    font-size:12px;
-  }
-  .hero-stats{
-    display:flex; flex-wrap:wrap; gap:10px;
-    justify-content:center;
-    margin-top:28px;
-  }
-  .hero-stats span{
-    font-size:12.5px;
-    color:var(--teal);
-    background:var(--teal-soft);
-    border:1px solid #cfe1df;
-    padding:5px 13px;
-    border-radius:999px;
-    font-weight:600;
-  }
+/* ===== Sticky nav ===== */
+.navbar{
+  position:sticky; top:0; z-index:50; background:rgba(246,243,236,.92); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line-strong);
+}
+.navbar .wrap{padding:0 22px;}
+.navlist{display:flex; gap:2px; overflow-x:auto; padding:10px 0; list-style:none; margin:0;}
+.navlist::-webkit-scrollbar{height:5px;}
+.navlist a{
+  white-space:nowrap; text-decoration:none; color:var(--sub); font-size:13.5px; font-weight:600;
+  padding:8px 12px; border-radius:7px; border:1px solid transparent;
+}
+.navlist a:hover{background:var(--paper); border-color:var(--line-strong); color:var(--ink);}
 
-  /* ---------- Layout ---------- */
-  .layout{
-    max-width:1320px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:300px 1fr;
-    gap:34px;
-    padding:34px 24px 100px;
-    align-items:start;
-  }
-  @media (max-width: 980px){
-    .layout{grid-template-columns:1fr; padding:22px 16px 80px;}
-    .toc-wrap{position:static !important;}
-  }
+/* ===== Chapter ===== */
+.chapter{margin-top:56px; scroll-margin-top:70px;}
+.chapter-head{
+  display:flex; align-items:baseline; gap:14px; padding-bottom:14px; margin-bottom:26px;
+  border-bottom:3px solid var(--c);
+}
+.chapter-num{
+  font-family:'JetBrains Mono'; font-size:13px; font-weight:700; color:#fff; background:var(--c);
+  padding:4px 10px; border-radius:6px;
+}
+.chapter-head h2{margin:0; font-size:26px; font-weight:800;}
+.chapter-head .sub{color:var(--sub); font-size:13.5px; margin-inline-start:auto;}
 
-  /* ---------- Sidebar TOC ---------- */
-  .toc-wrap{
-    position:sticky;
-    top:20px;
-    max-height:calc(100vh - 40px);
-    overflow-y:auto;
-    background:var(--paper);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    padding:20px 18px 22px;
-  }
-  .toc-wrap::-webkit-scrollbar{width:8px;}
-  .toc-wrap::-webkit-scrollbar-thumb{background:var(--rule); border-radius:8px;}
-  .toc-title{
-    font-weight:800;
-    font-size:15px;
-    color:var(--maroon-dark);
-    display:flex; align-items:center; gap:8px;
-    margin:2px 0 14px;
-    padding-bottom:12px;
-    border-bottom:2px solid var(--rule-soft);
-  }
-  .toc-title .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;}
-  .toc-group{margin-bottom:6px;}
-  .toc-group > a.toc-chapter{
-    display:flex; align-items:center; gap:9px;
-    font-weight:700;
-    font-size:13.6px;
-    color:var(--ink);
-    text-decoration:none;
-    padding:8px 8px;
-    border-radius:9px;
-    transition:background .15s;
-  }
-  .toc-group > a.toc-chapter:hover{ background:var(--gold-soft); color:var(--maroon-dark); }
-  .toc-num{
-    flex:none;
-    width:24px; height:24px;
-    border-radius:7px;
-    background:var(--maroon);
-    color:#fff;
-    font-size:11.5px;
-    font-weight:800;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .toc-sub{
-    list-style:none;
-    margin:2px 0 10px 0;
-    padding-right:33px;
-    border-right:1.5px dashed var(--rule);
-    display:flex; flex-direction:column; gap:1px;
-  }
-  .toc-sub li a{
-    display:block;
-    font-size:12.6px;
-    color:var(--ink-soft);
-    text-decoration:none;
-    padding:5px 10px;
-    border-radius:7px;
-  }
-  .toc-sub li a:hover{ background:var(--paper-soft); color:var(--maroon); }
+.chapter[data-c="sel"]{--c:var(--c-sel);} .chapter[data-c="sel"] .soft{background:var(--c-sel-soft);}
+.chapter[data-c="mus"]{--c:var(--c-mus);} .chapter[data-c="mus"] .soft{background:var(--c-mus-soft);}
+.chapter[data-c="hrt"]{--c:var(--c-hrt);} .chapter[data-c="hrt"] .soft{background:var(--c-hrt-soft);}
+.chapter[data-c="cir"]{--c:var(--c-cir);} .chapter[data-c="cir"] .soft{background:var(--c-cir-soft);}
+.chapter[data-c="dig"]{--c:var(--c-dig);} .chapter[data-c="dig"] .soft{background:var(--c-dig-soft);}
+.chapter[data-c="res"]{--c:var(--c-res);} .chapter[data-c="res"] .soft{background:var(--c-res-soft);}
+.chapter[data-c="kid"]{--c:var(--c-kid);} .chapter[data-c="kid"] .soft{background:var(--c-kid-soft);}
+.chapter[data-c="gla"]{--c:var(--c-gla);} .chapter[data-c="gla"] .soft{background:var(--c-gla-soft);}
+.chapter[data-c="nrv"]{--c:var(--c-nrv);} .chapter[data-c="nrv"] .soft{background:var(--c-nrv-soft);}
 
-  .toc-tools{
-    margin-top:16px;
-    padding-top:14px;
-    border-top:2px solid var(--rule-soft);
-    display:flex; gap:8px;
-  }
-  .toc-tools button{
-    flex:1;
-    cursor:pointer;
-    font-family:inherit;
-    font-size:12.5px;
-    font-weight:700;
-    border:1px solid var(--rule);
-    background:var(--paper-soft);
-    color:var(--ink);
-    padding:9px 6px;
-    border-radius:9px;
-  }
-  .toc-tools button:hover{ background:var(--gold-soft); border-color:var(--gold);}
+h3.sec{
+  font-size:18px; font-weight:800; margin:34px 0 12px; padding-inline-start:12px;
+  border-inline-start:4px solid var(--c); color:var(--ink);
+  scroll-margin-top:70px;
+}
+h4.sub3{font-size:15px; font-weight:700; margin:18px 0 8px; color:var(--c);}
 
-  /* ---------- Main content ---------- */
-  .content{ min-width:0; }
+p{margin:0 0 10px; color:#3a362f;}
+ul,ol{margin:0 0 14px; padding-inline-start:22px; color:#3a362f;}
+li{margin-bottom:5px;}
+li::marker{color:var(--c); font-weight:700;}
+strong{color:var(--ink); font-weight:700;}
+b.term{color:var(--c); font-weight:700;}
 
-  .quicksum{
-    background:var(--paper);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    padding:22px 24px;
-    margin-bottom:34px;
-  }
-  .quicksum h2{
-    margin:0 0 12px;
-    font-size:18px;
-    color:var(--maroon-dark);
-    display:flex; align-items:center; gap:10px;
-  }
-  .quicksum ul{ margin:0; padding-right:20px; columns:2; column-gap:28px;}
-  .quicksum li{ margin-bottom:7px; font-size:14px; color:var(--ink-soft); break-inside:avoid;}
-  @media (max-width:700px){ .quicksum ul{columns:1;} }
+/* card / box components */
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin:14px 0;
+}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr;}}
 
-  .chapter{
-    background:var(--paper);
-    border:1px solid var(--rule);
-    border-radius:18px;
-    box-shadow:var(--shadow);
-    padding:0 0 8px;
-    margin-bottom:40px;
-    overflow:hidden;
-  }
-  .chapter-head{
-    position:relative;
-    padding:30px 30px 22px;
-    background:
-      linear-gradient(155deg, var(--maroon) 0%, var(--maroon-dark) 100%);
-    color:#fff;
-  }
-  .chapter-head::after{
-    content:"";
-    position:absolute; right:26px; left:26px; bottom:12px;
-    height:1px;
-    background:rgba(255,255,255,.28);
-  }
-  .chapter-head::before{
-    content:"";
-    position:absolute; right:26px; left:26px; bottom:8px;
-    height:1px;
-    background:rgba(255,255,255,.15);
-  }
-  .chapter-tag{
-    font-size:12px;
-    letter-spacing:.14em;
-    color:#f0d9b8;
-    font-weight:700;
-    margin-bottom:8px;
-    display:block;
-  }
-  .chapter-head h2{
-    margin:0;
-    font-size:clamp(21px,3vw,28px);
-    font-weight:800;
-    display:flex; align-items:center; gap:14px;
-  }
-  .chapter-numeral{
-    flex:none;
-    width:46px; height:46px;
-    border-radius:12px;
-    background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.4);
-    display:flex; align-items:center; justify-content:center;
-    font-size:20px; font-weight:900;
-    color:var(--gold-soft);
-  }
-  .chapter-body{ padding:26px 30px 10px; }
+.box{border-radius:10px; padding:14px 16px; margin:14px 0; border:1px solid; font-size:14.5px;}
+.box-title{font-weight:800; font-size:13.5px; margin-bottom:6px; display:flex; align-items:center; gap:6px;}
+.box.clinical{background:#fbeceb; border-color:#dcb3ae;}
+.box.clinical .box-title{color:#8f2f22;}
+.box.formula{background:#eef3fb; border-color:#b9cbe6; }
+.box.formula .box-title{color:#2b4f7d;}
+.box.gold{background:var(--gold-soft); border-color:#e1cd94;}
+.box.gold .box-title{color:#8a6a1f;}
+.box.pharma{background:#eef6ee; border-color:#bcd8bc;}
+.box.pharma .box-title{color:#3a6b3a;}
 
-  .sec{ margin:30px 0 8px; scroll-margin-top:18px; }
-  .sec h3{
-    font-size:18.5px;
-    font-weight:800;
-    color:var(--teal);
-    margin:0 0 14px;
-    padding-right:14px;
-    border-right:4px solid var(--gold);
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .sec h4{
-    font-size:15.5px;
-    font-weight:700;
-    color:var(--maroon-dark);
-    margin:20px 0 8px;
-  }
-  .sec p{ color:var(--ink); margin:8px 0; }
-  .sec p.lead{ color:var(--ink-soft); font-size:15px;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; background:var(--paper);}
+caption{text-align:right; font-weight:700; margin-bottom:6px; color:var(--c); font-size:13.5px;}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top;}
+thead th{background:var(--c); color:#fff; font-weight:700; font-size:13px;}
+tbody tr:nth-child(even){background:#faf8f2;}
+tbody tr:hover{background:var(--soft, #f2ecd8);}
+td .mono, th .mono{font-size:13px;}
 
-  /* ---------- Boxes ---------- */
-  .box{
-    border-radius:12px;
-    padding:16px 18px;
-    margin:14px 0;
-    border:1px solid var(--rule);
-    background:var(--paper-soft);
-  }
-  .box-title{
-    font-weight:800;
-    font-size:13.5px;
-    display:flex; align-items:center; gap:7px;
-    margin-bottom:8px;
-  }
-  .box.def{ background:var(--teal-soft); border-color:#c7ddda;}
-  .box.def .box-title{ color:var(--teal);}
-  .box.note{ background:var(--gold-soft); border-color:#e6cf9b;}
-  .box.note .box-title{ color:#7a5a17;}
-  .box.tip{ background:var(--maroon-soft); border-color:#e3bcbc;}
-  .box.tip .box-title{ color:var(--maroon-dark);}
-  .box.example{ background:#eef1e4; border-color:#d7e0c4;}
-  .box.example .box-title{ color:#526b30;}
-  .box p:last-child{ margin-bottom:0;}
-  .box ul, .box ol{ margin:6px 0 0; padding-right:20px;}
-  .box li{ margin-bottom:4px; font-size:14.5px;}
+.formula-big{
+  font-family:'JetBrains Mono'; direction:ltr; text-align:center; font-size:17px; font-weight:600;
+  background:#fff; border:1px dashed var(--line-strong); border-radius:8px; padding:10px; margin:10px 0; overflow-x:auto;
+}
 
-  .icon{ font-size:15px; }
+.taglist{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+.tag{font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:100px; background:var(--soft,#eee); color:var(--c); border:1px solid var(--c);}
 
-  /* ---------- Lists ---------- */
-  .num-list{ list-style:none; margin:12px 0; padding:0; counter-reset:nl; display:flex; flex-direction:column; gap:8px;}
-  .num-list li{
-    counter-increment:nl;
-    position:relative;
-    padding:10px 44px 10px 12px;
-    background:var(--paper-soft);
-    border:1px solid var(--rule-soft);
-    border-radius:10px;
-    font-size:14.6px;
-  }
-  .num-list li::before{
-    content:counter(nl);
-    position:absolute; right:10px; top:50%; transform:translateY(-50%);
-    width:24px; height:24px;
-    background:var(--maroon);
-    color:#fff;
-    border-radius:7px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:12px; font-weight:800;
-  }
-  .num-list li{ padding-right:44px; }
-  .num-list.teal li::before{ background:var(--teal); }
-  .num-list.gold li::before{ background:var(--gold); }
+.divider{height:1px; background:var(--line); margin:28px 0;}
 
-  ul.plain{ padding-right:20px; margin:10px 0;}
-  ul.plain li{ margin-bottom:6px; font-size:14.8px;}
+.quiz{background:var(--paper); border:1px solid var(--line-strong); border-radius:12px; padding:16px 18px; margin:16px 0;}
+.quiz p{font-weight:700; margin-bottom:6px;}
+.quiz .ans{color:var(--c); font-weight:700;}
 
-  /* ---------- Tables ---------- */
-  .table-wrap{ overflow-x:auto; margin:16px 0; border-radius:12px; border:1px solid var(--rule); }
-  table{ width:100%; border-collapse:collapse; font-size:14px; background:var(--paper);}
-  thead th{
-    background:var(--maroon);
-    color:#fff;
-    padding:10px 12px;
-    text-align:right;
-    font-weight:700;
-    font-size:13.5px;
-    white-space:nowrap;
-  }
-  tbody td{
-    padding:10px 12px;
-    border-top:1px solid var(--rule-soft);
-    vertical-align:top;
-  }
-  tbody tr:nth-child(even){ background:var(--paper-soft); }
-  tbody td:first-child{ font-weight:700; color:var(--maroon-dark); white-space:nowrap;}
+footer{text-align:center; color:var(--sub); font-size:12.5px; padding:40px 0 10px;}
 
-  /* ---------- pros/cons ---------- */
-  .duo{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-    margin:14px 0;
-  }
-  @media (max-width:640px){ .duo{grid-template-columns:1fr;} }
-  .duo .col{
-    border-radius:12px;
-    padding:14px 16px;
-    border:1px solid;
-  }
-  .duo .pros{ background:var(--green-soft); border-color:#c6dfcd;}
-  .duo .cons{ background:var(--red-soft); border-color:#e6c6c0;}
-  .duo .col-title{ font-weight:800; font-size:13.5px; margin-bottom:8px; display:flex; gap:6px; align-items:center;}
-  .duo .pros .col-title{ color:var(--green); }
-  .duo .cons .col-title{ color:var(--red); }
-  .duo ul{ margin:0; padding-right:18px; }
-  .duo li{ font-size:13.6px; margin-bottom:5px; }
+.backtotop{position:fixed; bottom:20px; left:20px; background:var(--ink); color:#fff; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:18px; opacity:.85; z-index:60;}
+.backtotop:hover{opacity:1;}
 
-  /* mini-toc chip row inside chapters */
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
-  .chips span{
-    font-size:12px; font-weight:600;
-    background:var(--paper-soft);
-    border:1px solid var(--rule-soft);
-    color:var(--ink-soft);
-    padding:5px 11px;
-    border-radius:999px;
-  }
-
-  .divider-orn{
-    display:flex; align-items:center; gap:10px;
-    margin:26px 0 6px;
-    color:var(--gold);
-    opacity:.8;
-  }
-  .divider-orn::before, .divider-orn::after{
-    content:""; flex:1; height:1px; background:var(--rule);
-  }
-
-  .quote{
-    border-right:3px solid var(--teal);
-    background:var(--teal-soft);
-    padding:10px 16px;
-    border-radius:0 10px 10px 0;
-    font-size:14px;
-    color:var(--teal);
-    margin:14px 0;
-  }
-
-  footer{
-    text-align:center;
-    color:var(--ink-faint);
-    font-size:12.5px;
-    padding:30px 16px 50px;
-  }
-
-  .back-top{
-    position:fixed;
-    bottom:26px; left:26px;
-    width:46px; height:46px;
-    border-radius:50%;
-    background:var(--maroon);
-    color:#fff;
-    border:none;
-    box-shadow:var(--shadow);
-    font-size:18px;
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .25s, transform .25s;
-    z-index:50;
-  }
-  .back-top.show{ opacity:1; pointer-events:auto; }
-  .back-top:hover{ transform:translateY(-3px); }
-
-  @media print{
-    .toc-wrap, .back-top, .hero-stats, .toc-tools{ display:none !important; }
-    .layout{ grid-template-columns:1fr; }
-    body{ background:#fff; }
-    .chapter{ box-shadow:none; border:1px solid #ccc; break-inside:avoid; }
-  }
+@media print{
+  .navbar,.backtotop{display:none;}
+  body{background:#fff;}
+  .chapter{page-break-before:always;}
+  a{color:inherit; text-decoration:none;}
+}
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <span class="hero-eyebrow">📘 جزوه فشرده و کامل &nbsp;·&nbsp; آماده‌سازی شب امتحان</span>
-  <h1>جزوه جامع اصول مدیریت</h1>
-  <p class="sub">از تعریف سازمان و مدیریت تا سیر تحول تئوری‌ها، برنامه‌ریزی، سازماندهی، رهبری، کنترل و مدیریت کیفیت جامع — همه‌چیز در یک صفحه، منظم و طبقه‌بندی‌شده.</p>
-  <div class="rule-orn"></div>
-  <div class="hero-stats">
-    <span>۱۰ فصل اصلی</span>
-    <span>+۴۰ زیربخش</span>
-    <span>جدول‌های مقایسه‌ای</span>
-    <span>جعبه‌های نکته و تعریف</span>
+<header class="cover">
+  <div class="cover-inner">
+    <span class="eyebrow">جزوه مرور سریع &middot; پیش از امتحان</span>
+    <h1>خلاصه‌نویس فیزیولوژی پزشکی</h1>
+    <p class="lead">تجمیع و فشرده‌سازی ۸ فصل فیزیولوژی — تمام نکات کلیدی، فرمول‌ها، جداول مقایسه‌ای و تله‌های بالینی در یک نگاه، برای مرور سریع و مؤثر.</p>
+    <div class="chip-row">
+      <a class="chip" href="#sel">۱. سلول</a>
+      <a class="chip" href="#mus">۲. عضله</a>
+      <a class="chip" href="#hrt">۳. قلب</a>
+      <a class="chip" href="#cir">۴. گردش خون</a>
+      <a class="chip" href="#dig">۵. گوارش</a>
+      <a class="chip" href="#res">۶. تنفس</a>
+      <a class="chip" href="#kid">۷. کلیه</a>
+      <a class="chip" href="#gla">۸. غدد</a>
+      <a class="chip" href="#nrv">۹. اعصاب</a>
+    </div>
   </div>
-</div>
+</header>
 
-<div class="layout">
+<nav class="navbar">
+  <div class="wrap">
+    <ul class="navlist">
+      <li><a href="#sel">سلول</a></li>
+      <li><a href="#mus">عضله</a></li>
+      <li><a href="#hrt">قلب</a></li>
+      <li><a href="#cir">گردش خون</a></li>
+      <li><a href="#dig">گوارش</a></li>
+      <li><a href="#res">تنفس</a></li>
+      <li><a href="#kid">کلیه</a></li>
+      <li><a href="#gla">غدد</a></li>
+      <li><a href="#nrv">اعصاب</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <!-- ============ SIDEBAR TOC ============ -->
-  <aside class="toc-wrap">
-    <div class="toc-title"><span class="dot"></span> فهرست جزوه</div>
+<main class="wrap">
+<section class="chapter" data-c="sel" id="sel">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۱</span>
+    <h2>فیزیولوژی سلول و غشا</h2>
+    <span class="sub">مایعات بدن &middot; غشا &middot; انتقال &middot; پتانسیل عمل</span>
+  </div>
 
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch1"><span class="toc-num">۱</span> کلیات سازمان و مدیریت</a>
-      <ul class="toc-sub">
-        <li><a href="#s-org">تعریف سازمان و هدف</a></li>
-        <li><a href="#s-defs">تعاریف چهارگانه مدیریت</a></li>
-        <li><a href="#s-levels">سطوح مدیران</a></li>
-        <li><a href="#s-skills">مهارت‌های سه‌گانه فایول</a></li>
-        <li><a href="#s-mintzberg">نقش‌های ده‌گانه مینتزبرگ</a></li>
-      </ul>
-    </div>
+  <h3 class="sec">مایعات بدن و هومئوستاز</h3>
+  <ul>
+    <li>آب کل بدن (TBW) ≈ <b class="term">۶۰٪ وزن بدن</b> → داخل‌سلولی (ICF) ۴۰٪ وزن (۲۸L) + خارج‌سلولی (ECF) ۲۰٪ وزن؛ ECF = میان‌بافتی (ISF) ۱۱L + پلاسما ۳L.</li>
+    <li>تعیین حجم بخش‌ها با روش <b class="term">رقیق‌سازی نشان‌دار</b>: <span class="mono">V = Q / C</span></li>
+    <li><b class="term">هومئوستاز</b>: ثبات فیزیکی-شیمیایی محیط داخلی؛ وظیفه مشترک همهٔ دستگاه‌ها (گردش خون، تنفس، اعصاب، گوارش، کلیه، غدد).</li>
+  </ul>
 
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch2"><span class="toc-num">۲</span> سیر تحول تئوری‌ها</a>
-      <ul class="toc-sub">
-        <li><a href="#s-scientific">مدیریت علمی (تیلور)</a></li>
-        <li><a href="#s-gantt-gilbreth">گانت و گیلبرت</a></li>
-        <li><a href="#s-fayol">تئوری کلاسیک فایول</a></li>
-        <li><a href="#s-weber">بوروکراسی وبر</a></li>
-        <li><a href="#s-barnard">نظریه پذیرش بارنارد</a></li>
-        <li><a href="#s-human">مکتب روابط انسانی</a></li>
-        <li><a href="#s-systems">نگرش سیستمی</a></li>
-        <li><a href="#s-boulding">طبقه‌بندی بولدینگ</a></li>
-        <li><a href="#s-contingency">تئوری اقتضاء</a></li>
-      </ul>
-    </div>
+  <table>
+    <caption>ترکیب یونی ECF در مقابل ICF (نکتهٔ طلایی: برعکس هم!)</caption>
+    <thead><tr><th>یون/ماده</th><th>ECF</th><th>ICF</th></tr></thead>
+    <tbody>
+      <tr><td>Na⁺</td><td>142 mEq/L</td><td>10 mEq/L</td></tr>
+      <tr><td>K⁺</td><td>4 mEq/L</td><td>140 mEq/L</td></tr>
+      <tr><td>Ca²⁺</td><td>2.4 mEq/L</td><td>0.0001 mEq/L</td></tr>
+      <tr><td>Cl⁻</td><td>103 mEq/L</td><td>4 mEq/L</td></tr>
+      <tr><td>HCO₃⁻</td><td>28 mEq/L</td><td>10 mEq/L</td></tr>
+      <tr><td>پروتئین</td><td>2 g/dl</td><td>16 g/dl</td></tr>
+      <tr><td>pH</td><td>7.4</td><td>7.0</td></tr>
+    </tbody>
+  </table>
 
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch3"><span class="toc-num">۳</span> برنامه‌ریزی</a>
-      <ul class="toc-sub">
-        <li><a href="#s-plan-history">تاریخچه برنامه‌ریزی</a></li>
-        <li><a href="#s-decision">تصمیم‌گیری و انواع آن</a></li>
-        <li><a href="#s-decision-cond">شرایط تصمیم‌گیری</a></li>
-        <li><a href="#s-rational">فرآیند عقلایی تصمیم‌گیری</a></li>
-        <li><a href="#s-good-plan">ویژگی‌های برنامه خوب</a></li>
-        <li><a href="#s-plan-types">انواع برنامه‌ها</a></li>
-        <li><a href="#s-central">برنامه‌ریزی متمرکز و غیرمتمرکز</a></li>
-        <li><a href="#s-strategic">۷ گام برنامه‌ریزی استراتژیک</a></li>
-      </ul>
-    </div>
-
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch4"><span class="toc-num">۴</span> سازماندهی</a>
-      <ul class="toc-sub">
-        <li><a href="#s-org-def">تعریف و گام‌های سازماندهی</a></li>
-        <li><a href="#s-division">تقسیم کار</a></li>
-        <li><a href="#s-depart">انواع گروه‌بندی (۷ نوع)</a></li>
-        <li><a href="#s-span">حیطه نظارت و گریکوناس</a></li>
-        <li><a href="#s-authority">اختیار، قدرت و منابع آن</a></li>
-        <li><a href="#s-delegation">تفویض اختیار</a></li>
-        <li><a href="#s-chart">نمودار سازمانی</a></li>
-      </ul>
-    </div>
-
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch5"><span class="toc-num">۵</span> رهبری</a>
-      <ul class="toc-sub">
-        <li><a href="#s-lead-def">تعریف و نظریه صفات</a></li>
-        <li><a href="#s-lead-styles">استبدادی / دموکراتیک / آزاد</a></li>
-        <li><a href="#s-likert">سیستم‌های چهارگانه لیکرت</a></li>
-        <li><a href="#s-grid">شبکه مدیریت بلیک و موتان</a></li>
-        <li><a href="#s-tannenbaum">مدل پیوستگی تاننباوم-اشمیت</a></li>
-        <li><a href="#s-lifecycle">تئوری سیکل زندگی هرسی-بلانچارد</a></li>
-      </ul>
-    </div>
-
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch6"><span class="toc-num">۶</span> کنترل</a>
-      <ul class="toc-sub">
-        <li><a href="#s-control-def">تعریف و فرآیند کنترل</a></li>
-        <li><a href="#s-standards">انواع استانداردهای کمی</a></li>
-        <li><a href="#s-measure">اندازه‌گیری و مقایسه عملکرد</a></li>
-        <li><a href="#s-control-types">۴ نوع کنترل</a></li>
-        <li><a href="#s-control-behavior">مفهوم رفتاری کنترل</a></li>
-        <li><a href="#s-effective-control">ویژگی‌های کنترل مؤثر</a></li>
-      </ul>
-    </div>
-
-    <div class="toc-group">
-      <a class="toc-chapter" href="#ch7"><span class="toc-num">۷</span> مدیریت کیفیت جامع (TQM)</a>
-      <ul class="toc-sub">
-        <li><a href="#s-tqm-history">تاریخچه کیفیت در بهداشت</a></li>
-        <li><a href="#s-deming">۱۴ اصل دمینگ</a></li>
-        <li><a href="#s-juran">دیدگاه جوران</a></li>
-        <li><a href="#s-crosby">۱۴ توصیه کرازبی</a></li>
-        <li><a href="#s-tqm-principles">۷ اصل TQM</a></li>
-      </ul>
-    </div>
-
-    <div class="toc-tools">
-      <button onclick="window.print()">🖨️ چاپ / PDF</button>
-      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ ابتدای صفحه</button>
-    </div>
-  </aside>
-
-  <!-- ============ MAIN CONTENT ============ -->
-  <main class="content">
-
-    <div class="quicksum">
-      <h2>⚡ نقشهٔ راه یک‌نگاه (برای مرور برق‌آسا)</h2>
+  <h3 class="sec">ساختمان غشای سلول — مدل موزائیک سیال</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">ترکیب وزنی غشا</h4>
       <ul>
-        <li>سازمان = آرایش سیستماتیک افراد برای رسیدن به هدف مشخص</li>
-        <li>مدیریت = فرآیند برنامه‌ریزی، سازماندهی، رهبری و کنترل</li>
-        <li>مدیران: عملیاتی (سرپرست) → میانی → ارشد (اجرایی)</li>
-        <li>مهارت فایول: فنی، انسانی، اصولی (ادراکی)</li>
-        <li>مینتزبرگ: ۳ دسته نقش، ۱۰ نقش مدیریتی</li>
-        <li>مدیریت علمی: تیلور، گانت، گیلبرت — تمرکز بر کارگر و کارگاه</li>
-        <li>کلاسیک: فایول — ۱۴ اصل، تمرکز بر کل سازمان</li>
-        <li>وبر: بوروکراسی و ۳ نوع مشروعیت (کاریزماتیک، سنتی، قانونی)</li>
-        <li>بارنارد: نظریه پذیرش اختیار (۴ شرط)</li>
-        <li>روابط انسانی: هاثورن، مازلو (نیازها)، مک‌گریگور (X و Y)</li>
-        <li>نگرش سیستمی: سیستم باز vs بسته، ۹ ویژگی سیستم باز</li>
-        <li>بولدینگ: طبقه‌بندی ۹ گانه سیستم‌ها بر اساس پیچیدگی</li>
-        <li>تئوری اقتضا: «آن بستگی دارد» — کیندل برگر</li>
-        <li>برنامه‌ریزی: نخستین وظیفه مدیریت، تعیین هدف و راه رسیدن به آن</li>
-        <li>تصمیم برنامه‌ریزی شده (روتین) در برابر برنامه‌ریزی نشده</li>
-        <li>شرایط تصمیم: اطمینان، ریسک، عدم اطمینان</li>
-        <li>الگوی عقلایی تصمیم‌گیری در ۴ مرحله</li>
-        <li>برنامه استراتژیک (بلندمدت، اثربخشی) در برابر عملیاتی (کوتاه‌مدت، کارایی)</li>
-        <li>۷ گام برنامه‌ریزی استراتژیک از SWOT تا شاخص‌های پایش</li>
-        <li>سازماندهی: تقسیم کار → گروه‌بندی → سلسله مراتب → هماهنگی</li>
-        <li>۷ نوع گروه‌بندی: تعداد، زمان، وظیفه، جغرافیا، مشتری، محصول، پروژه</li>
-        <li>حیطه نظارت و فرمول گریکوناس N=n(2ⁿ⁻¹+n-1)</li>
-        <li>۵ منبع قدرت فرنچ و راون: پاداش، اجبار، قانونی، تخصص، مرجع</li>
-        <li>رهبری: استبدادی، دموکراتیک، آزاد (عدم مداخله)</li>
-        <li>لیکرت: سیستم ۱ تا ۴ (استثماری تا مشارکتی)</li>
-        <li>شبکه مدیریت بلیک-موتان: ۵ سبک شاخص (۱-۱ تا ۹-۹)</li>
-        <li>هرسی-بلانچارد: سیکل زندگی، S1-S4 متناسب با M1-M4</li>
-        <li>کنترل: تعیین استاندارد → اندازه‌گیری → مقایسه → اصلاح</li>
-        <li>۴ نوع کنترل: قبل، حین، آری/نه، بعد از عملیات</li>
-        <li>TQM: دمینگ (۱۴ اصل)، جوران (فرمول و ۱۰ توصیه)، کرازبی (۱۴ توصیه)</li>
-        <li>۷ اصل TQM از پشتیبانی مدیریت ارشد تا مشارکت و همکاری</li>
+        <li>پروتئین‌ها ۵۵٪ (بیشترین وزن)</li>
+        <li>فسفولیپید ۲۵٪ &middot; کلسترول ۱۳٪ &middot; سایر چربی‌ها ۴٪ &middot; کربوهیدرات ۳٪</li>
+        <li>فسفولیپید و کلسترول: <b class="term">آمفی‌پاتیک</b> — کلسترول تنظیم‌کنندهٔ سیالیت غشا</li>
       </ul>
     </div>
-
-    <!-- ================= CHAPTER 1 ================= -->
-    <section class="chapter" id="ch1">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل نخست</span>
-        <h2><span class="chapter-numeral">۱</span> کلیات سازمان و مدیریت</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-org">
-          <h3>🏛️ تعریف سازمان و هدف</h3>
-          <div class="box def">
-            <div class="box-title"><span class="icon">📌</span> تعریف سازمان</div>
-            <p>سازمان می‌تواند دانشگاه، تیم ورزشی، گروه موسیقی، گروه نمایش، یک مذهب، شاخه‌ای از نیروهای مسلح یا یک بنگاه اقتصادی باشد؛ برخی (مثل ارتش یا شرکت‌های سهامی بزرگ) بسیار رسمی‌اند و برخی (مثل یک تیم محلی) ساختار غیررسمی دارند. اما همهٔ سازمان‌ها — رسمی یا غیررسمی — از افرادی تشکیل می‌شوند که <b>دور هم جمع می‌شوند و یک گروه تشکیل می‌دهند</b>، زیرا منافع خود را در همکاری برای تأمین یک هدف مشترک می‌بینند.</p>
-          </div>
-          <ul class="plain">
-            <li><b>هدف یا مقصود</b> یکی از ارکان رسمی هر سازمانی است؛ بدون هدف، دلیلی برای وجود و ادامهٔ حیات سازمان وجود ندارد.</li>
-            <li>هدف‌ها متفاوت‌اند: پیروزی در مسابقه، سرگرم کردن مردم، یا به فروش رساندن یک محصول.</li>
-            <li>هر سازمان برای تأمین هدف‌های خود روشی دارد که به آن <b>«برنامه»</b> می‌گویند.</li>
-            <li>سازمان باید <b>منابع لازم</b> برای رسیدن به هدف‌ها را تأمین کند و آن‌ها را تخصیص دهد.</li>
-          </ul>
-        </div>
-
-        <div class="sec" id="s-defs">
-          <h3>📖 تعاریف مدیریت</h3>
-          <div class="box def">
-            <div class="box-title"><span class="icon">📌</span> تعریف اصلی</div>
-            <p>مدیریت عبارت است از عملی که به‌صورت آگاهانه و مستمر انجام می‌شود و به سازمان شکل می‌دهد. مسئولیت اساسی مدیران کمک به سازمان و اعضای آن در تعیین و تأمین یک سلسله از هدف‌های کوتاه‌مدت و بلندمدت است. شیوه‌ای که مدیران کار خود را انجام می‌دهند «عملکرد مدیریت» نام دارد.</p>
-          </div>
-          <p class="lead">چهار تعریف رایج دیگر از مدیریت:</p>
-          <ol class="num-list">
-            <li>استفادهٔ مناسب از منابع مادی و انسانی به‌منظور دست‌یابی به هدف مؤسسه از طریق برنامه‌ریزی، سازماندهی، هماهنگی، رهبری و کنترل با توجه به عوامل محیط فرهنگی مؤسسه.</li>
-            <li>تأمین هدف یا هدف‌های سازمان با حداکثر نتایج و حداقل مساعی از طریق استفاده از وسایل و تکنیک‌های پیشرفته و مناسب برنامه‌ریزی، سازماندهی، هماهنگی، رهبری و کنترل در چارچوب محیط فرهنگی و خلق‌وخوی اجتماعی مؤسسه.</li>
-            <li>تأمین حداکثر نتایج با حداقل مساعی، به‌نحوی‌که حداکثر رفاه و رضایت خاطر را هم برای کارکنان و هم برای کارفرمایان فراهم کند و بهترین خدمات یا مرغوب‌ترین کالاها را به مشتریان یا عامهٔ مردم ارائه دهد.</li>
-            <li>علم و هنر یافتن و به‌کارگماردن شایسته‌ترین افراد، تلفیق مساعی فکری و جسمی آنان و هماهنگ‌کردن این مساعی در جهت هدف یا هدف‌های موردنظر مؤسسه.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-levels">
-          <h3>🪜 سطوح مدیران در سازمان</h3>
-          <p class="lead">اعضای سازمان به دو طبقه ساده تقسیم می‌شوند:</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">👷 کارکنان عملیاتی</div>
-              <p style="font-size:13.6px;margin:0;">مستقیماً در شغل یا وظیفه‌ای کار می‌کنند و هیچ مسئولیتی برای نظارت بر کار دیگران ندارند.</p>
-            </div>
-            <div class="col cons" style="background:var(--teal-soft); border-color:#c7ddda;">
-              <div class="col-title" style="color:var(--teal);">🧑‍💼 مدیران</div>
-              <p style="font-size:13.6px;margin:0;">فعالیت‌های سایر افراد سازمان را هدایت می‌کنند و هم بر کارکنان عملیاتی و هم بر مدیران رده پایین‌تر نظارت دارند.</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>سطح مدیریت</th><th>نام دیگر</th><th>شرح وظیفه</th></tr></thead>
-              <tbody>
-                <tr><td>مدیران عملیاتی</td><td>سرپرست / مدیران نخستین سطح</td><td>هدایت فعالیت‌های روزانه کارکنان عملیاتی (مثلاً رئیس یک واحد اداری دانشکده)</td></tr>
-                <tr><td>مدیران میانی</td><td>—</td><td>بین سرپرست و مدیر ارشد قرار دارند؛ اهداف تعیین‌شده توسط مدیر ارشد را به جزئیات تبدیل می‌کنند و بین خواسته‌های بالادست و ظرفیت کارفرمایان توازن برقرار می‌کنند.</td></tr>
-                <tr><td>مدیران ارشد</td><td>مدیر اجرایی / مدیرعامل / رئیس / معاون</td><td>مسئول همه کارهای مدیریت سازمان؛ سیاست‌های سازمان و روابط متقابل بین واحدها و محیط را تدوین و تعیین می‌کنند.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-skills">
-          <h3>🧩 مهارت‌های سه‌گانهٔ مدیریتی (فایول)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>نوع مهارت</th><th>تعریف</th><th>اهمیت بیشتر برای</th></tr></thead>
-              <tbody>
-                <tr><td>مهارت فنی</td><td>توانایی در به‌کارگیری رویه‌ها، روش‌ها، فنون و دانش در یک رشته تخصصی (مثل جراحان، مهندسان، حسابداران)</td><td>مدیران ردهٔ پایین (سرپرستان)</td></tr>
-                <tr><td>مهارت انسانی</td><td>درک افراد، توانایی کار کردن و ایجاد انگیزه در آنان یا گروه</td><td>مدیران همهٔ سطوح، به‌ویژه <b>مدیران میانی</b></td></tr>
-                <tr><td>مهارت اصولی (ادراکی)</td><td>توانایی مدیر در هماهنگ و یکپارچه کردن فعالیت‌ها و منافع سازمان؛ دیدن سازمان به‌صورت یک کل و درک وابستگی بخش‌ها</td><td>هرچه رده بالاتر برود، اهمیت بیشتر می‌شود — <b>مدیران ارشد</b></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box note">
-            <div class="box-title">💡 نکتهٔ امتحانی</div>
-            <p>هر سه مهارت برای همهٔ مدیران لازم است اما اهمیت نسبی هرکدام به مقام مدیر بستگی دارد؛ توانایی به‌کارگیری زیردستان برای مدیران بالاتر مهم‌تر از تخصص فنی است.</p>
-          </div>
-          <h4>۶ دسته فعالیت‌های صنعتی (فایول)</h4>
-          <p>فنی، تجاری، مالی، تأمینی، حسابداری و اداری — که در میان این شش دسته، <b>فعالیت‌های اداری از همه مهم‌تر و شایسته توجه بیشتر است.</b></p>
-          <h4>ویژگی‌های لازم برای مدیریت (فایول)</h4>
-          <p>توانایی جسمی، توانایی فکری، توانایی اخلاقی (ثبات روانی و اشتیاق به پذیرش مسئولیت)، معلومات عمومی، معلومات تخصصی و تجربه.</p>
-        </div>
-
-        <div class="sec" id="s-mintzberg">
-          <h3>🎭 نقش‌های مدیریتی مینتزبرگ</h3>
-          <p class="lead">هنری مینتزبرگ در اواخر دههٔ ۱۹۶۰ کار پنج‌تن از بالاترین مقامات اجرایی را بررسی کرد و به این نتیجه رسید که مدیران به‌جای اندیشیدن سیستماتیک، درگیر فعالیت‌های متغیر، بدون الگو و کوتاه‌مدت‌اند. او ۱۰ نقش مدیریتی را در قالب ۳ دستهٔ اصلی معرفی کرد:</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>دسته</th><th>نقش</th><th>توصیف فعالیت</th></tr></thead>
-              <tbody>
-                <tr><td rowspan="3">ارتباطی</td><td>مقام تشریفاتی</td><td>اجرای وظایف اجتماعی و حقوقی عادی (استقبال از مهمانان، امضای اسناد حقوقی)</td></tr>
-                <tr><td>رهبر</td><td>ایجاد انگیزه در کارکنان، مسئول پرسنل و آموزش؛ هدایت واقعی فعالیت‌های کارکنان</td></tr>
-                <tr><td>رابط</td><td>حفظ شبکه تماس‌های بیرونی؛ اعلام وصول نامه‌ها، انجام کارهای خارج از سازمان</td></tr>
-                <tr><td rowspan="3">اطلاعاتی</td><td>گردآورندهٔ اطلاعات</td><td>جستجو و دریافت اطلاعات خاص از طریق آگاهی از سازمان و محیط؛ مرکز سلسله‌اعصاب اطلاعاتی</td></tr>
-                <tr><td>اطلاع‌رسان</td><td>انتقال اطلاعات دریافتی از سایر کارکنان به اعضای سازمان؛ تشکیل جلسات اطلاعاتی</td></tr>
-                <tr><td>سخنگو</td><td>انتقال اطلاعات به افراد خارج از سازمان دربارهٔ برنامه‌ها، سیاست‌ها، اقدامات و نتایج؛ ارائهٔ اطلاعات به رسانه‌های جمعی</td></tr>
-                <tr><td rowspan="4">تصمیم‌گیری</td><td>کارآفرین</td><td>بررسی سازمان و محیط آن برای یافتن فرصت‌ها و اجرای پروژه‌های بهبود</td></tr>
-                <tr><td>حل‌کنندهٔ مسئله</td><td>اقدامات اصلاحی هنگام رویارویی با آشفتگی‌های مهم و غیرقابل انتظار</td></tr>
-                <tr><td>تخصیص‌دهندهٔ منابع</td><td>تخصیص انواع منابع سازمانی؛ تأیید یا اعلام نظر دربارهٔ کلیهٔ تصمیمات مهم سازمانی</td></tr>
-                <tr><td>مذاکره‌کننده</td><td>نمایندگی سازمان در مذاکرات مهم (مانند قراردادهای اتحادیه و عرضه‌کنندگان)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box tip">
-            <div class="box-title">🎯 خلاصهٔ چهار وظیفه اصلی مدیریت</div>
-            <p>از سال‌های آخر سدهٔ نوزدهم متداول است که مدیریت را در چارچوب چهار وظیفهٔ <b>برنامه‌ریزی، سازماندهی، رهبری و کنترل</b> تعریف کنند. مدیریت یعنی فرآیند برنامه‌ریزی، سازماندهی، رهبری و اِعمال کنترل بر تلاش‌ها و کارهای اعضای سازمان و استفاده از منابع سازمانی برای دستیابی به هدف‌های اعلام‌شدهٔ سازمان. به آن «فرآیند» می‌گویند چون همهٔ مدیران — صرف‌نظر از مهارت یا استعدادشان — فعالیت‌های مرتبط و متعامل را برای رسیدن به هدف انجام می‌دهند.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 2 ================= -->
-    <section class="chapter" id="ch2">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل دوم</span>
-        <h2><span class="chapter-numeral">۲</span> سیر تحول تئوری‌های مدیریت</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="box def">
-          <div class="box-title">📌 تعریف تئوری</div>
-          <p>تئوری دیدگاهی است که افراد به‌وسیلهٔ آن به تجربیاتشان معنی می‌دهند؛ از دیدگاه رسمی، تئوری عبارت است از مجموعه‌ای منسجم از مفروضاتی که رابطهٔ بین دو یا چند واقعیت قابل مشاهده را توجیه می‌کند.</p>
-        </div>
-
-        <div class="sec" id="s-scientific">
-          <h3>⚙️ مکتب مدیریت علمی</h3>
-          <p class="lead">این تئوری تا حدی به‌سبب نیاز به افزایش تولید در آغاز سدهٔ بیستم آمریکا (که نیروی کار بسیار کم بود) به وجود آمد. فردریک تیلور، هنری گانت و فرانک و لیلیان گیلبرت اصولی ارائه کردند که «تئوری مدیریت علمی» نام گرفت.</p>
-          <h4>فردریک تیلور (۱۸۵۶–۱۹۱۵) — چهار اصل</h4>
-          <ol class="num-list">
-            <li>ارائهٔ علم حقیقی مدیریت به‌گونه‌ای که به هر کارگر کاری داده شود که برای او مناسب‌ترین است.</li>
-            <li>گزینش کارکنان به روش علمی تا مسئولیت متناسب با هر کارگر واگذار شود.</li>
-            <li>آموزش و پرورش کارگر به روش علمی.</li>
-            <li>ایجاد رابطهٔ صمیمی و دوستانه بین نیروی کار و مدیریت.</li>
-          </ol>
-          <p>تیلور معتقد بود کارگر و مدیر باید به‌جای کشمکش بر سر سود، هر دو تلاش کنند تولید را بالا ببرند، چون در آن صورت سود افزایش می‌یابد و منافع هر دو مشترک است. او سیستم مدیریت خود را بر پایهٔ تحقیق دربارهٔ زمان در خط تولید گذاشت (مطالعهٔ زمان‌سنجی در کارخانهٔ فولاد) و سیستمی به نام <b>«نرخ متفاوت»</b> ابداع کرد.</p>
-          <div class="box tip">
-            <div class="box-title">⚠️ کاستی‌های تئوری مدیریت علمی</div>
-            <p>هرچند بهره‌وری و دستمزد کارگران را بالا برد، اما کارگران و اتحادیه‌ها با آن مخالفت کردند چون از افزایش سرعت کار و اخراج نیروی مازاد وحشت داشتند. تأکید بر تولید و سودآوری، مدیران را به سمت استثمار کارگران و مشتریان سوق داد و باعث بی‌اعتمادی چند دهه‌ای بین مدیریت و کارگران شد.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-gantt-gilbreth">
-          <h3>📊 هنری گانت و فرانک/لیلیان گیلبرت</h3>
-          <h4>هنری گانت (۱۸۶۱–۱۹۱۹)</h4>
-          <p>با کنار گذاشتن سیستم نرخ متفاوت، سیستم جدیدی معرفی کرد: هر کارگری که وظیفهٔ محوله را در روز به‌خوبی انجام می‌داد، پاداشی برابر با ۵۰ سنت دریافت می‌کرد؛ همچنین سرپرستی که کارگرانش استاندارد کار را رعایت می‌کردند نیز پاداش می‌گرفت. او پیشرفت هر کارگر را روی یک <b>نمودار</b> رسم کرد — «نمودار گانت» که هنوز هم استفاده می‌شود.</p>
-          <h4>فرانک (۱۸۶۸–۱۹۲۴) و لیلیان گیلبرت (۱۸۷۸–۱۹۷۲)</h4>
-          <p>این زوج تحقیقات خود را بر <b>حرکت و میزان خستگی افراد</b> متمرکز کردند تا رفاه یکایک کارگران را بهبود بخشند. فرانک با دوربین فیلمبرداری، اقتصادی‌ترین حرکت برای هر کار را مشخص کرد تا عملکرد بالا رود و خستگی کاهش یابد.</p>
-        </div>
-
-        <div class="sec" id="s-fayol">
-          <h3>🏗️ تئوری سازمان مبتنی بر اندیشهٔ کلاسیک — هنری فایول</h3>
-          <p class="lead">هنری فایول (۱۸۴۱–۱۹۲۵) به‌عنوان بنیان‌گذار مکتب مدیریت کلاسیک شهرت دارد. برخلاف پیش از او که مدیر بودن را یک ویژگی ذاتی می‌دانستند، فایول تأکید کرد مدیریت نیز مانند هر هنر دیگری قابل آموزش است.</p>
-          <h4>اصول چهارده‌گانهٔ فایول</h4>
-          <ol class="num-list gold">
-            <li><b>تقسیم کار:</b> هرچه افراد تخصص بیشتری پیدا کنند، با کارایی بالاتری کار می‌کنند.</li>
-            <li><b>اختیار:</b> مدیران دستور می‌دهند؛ اختیار رسمی این حق را می‌دهد، اما فرمانبرداری همیشه تضمین‌شده نیست، مگر شخصیت خاصی هم داشته باشند.</li>
-            <li><b>نظم و انضباط:</b> اعضا باید به قوانین و مقررات احترام بگذارند.</li>
-            <li><b>وحدت فرماندهی:</b> هر کارگر باید دستورالعمل‌ها را فقط از یک نفر بگیرد.</li>
-            <li><b>وحدت رهبری:</b> کارهای دارای هدف مشخص باید فقط توسط یک مدیر و یک برنامه هدایت شوند.</li>
-            <li><b>تبعیت منافع فردی از مصالح عمومی:</b> هرگز نباید منافع کارگر بر منافع سازمان برتری داشته باشد.</li>
-            <li><b>پاداش:</b> باید از دید کارگر و کارفرما منصفانه باشد.</li>
-            <li><b>تمرکز:</b> یعنی کم‌کردن نقش زیردستان در تصمیم‌گیری؛ باید در هر مورد درجهٔ معینی از تمرکز تعیین شود.</li>
-            <li><b>سلسله‌مراتب اختیارات:</b> خطی که مسیر اختیارات را از بالا تا پایین سازمان تعیین می‌کند.</li>
-            <li><b>رعایت ترتیب:</b> افراد باید در زمان مناسب در جای مناسب قرار گیرند.</li>
-            <li><b>برابری (عدالت):</b> رفتار دوستانه و عادلانهٔ مدیران با زیردستان.</li>
-            <li><b>ثبات یا پایداری کارکنان:</b> جابه‌جایی زیاد کارکنان کارایی سازمان را به‌شدت پایین می‌آورد.</li>
-            <li><b>ابتکار عمل زیردستان:</b> باید آزادی عمل برای ارائهٔ طرح‌ها داشته باشند، حتی اگر گاه لغزش داشته باشند.</li>
-            <li><b>تقویت روحیه:</b> ایجاد وحدت در سازمان؛ مثلاً ترجیح ارتباطات شفاهی بر کتبی در صورت امکان.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-weber">
-          <h3>🏛️ بوروکراسی ماکس وبر</h3>
-          <p class="lead">ماکس وبر (۱۸۶۴–۱۹۲۱) جامعه‌شناس آلمانی، تئوری مدیریت دیوان‌سالاری (بوروکراسی) را ارائه کرد: سازمان هدف‌دار با هزاران کارگر ناگزیر باید قوانین و مقررات را دقیق رعایت کند؛ سازمان مطلوب و آرمانی آن است که دقیقاً دیوان‌سالار باشد.</p>
-          <h4>سه نوع مشروعیت برای اِعمال اقتدار</h4>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>نوع سلطه</th><th>منبع مشروعیت</th><th>ویژگی</th></tr></thead>
-              <tbody>
-                <tr><td>سلطهٔ کاریزماتیک</td><td>استعداد ذاتی رهبر</td><td>پیروان به‌واسطهٔ ایمان به شخص، سلطه او را می‌پذیرند؛ دستگاه اداری بسیار سست و بی‌ثبات است.</td></tr>
-                <tr><td>سلطهٔ سنتی</td><td>اعتقاد به درستی روش سنتی</td><td>رهبر به اعتبار موقعیت و پایگاه موروثی خود دستور می‌دهد؛ دستور شخصی و مستبدانه است.</td></tr>
-                <tr><td>سلطهٔ قانونی</td><td>اعتقاد به درستی قانون</td><td>فرمانروا (مدیر) بر اساس رویه‌های قانونی انتخاب و منصوب شده و به اعتبار سِمَت اِعمال قدرت می‌کند.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-barnard">
-          <h3>🤝 نظریهٔ پذیرش اختیار — چستر بارنارد</h3>
-          <p class="lead">چستر بارنارد (۱۸۸۶–۱۹۶۱) معتقد بود افراد در سازمان‌های رسمی گرد هم می‌آیند تا به هدف‌هایی برسند که به‌تنهایی نمی‌توانند، اما در همان حال باید نیازهای فردی‌شان نیز تأمین شود. برای بقای سازمان، باید از گروه‌های غیررسمی به‌طور مؤثر استفاده کرد حتی اگر گاه در جهت مخالف اهداف سازمان حرکت کنند.</p>
-          <div class="box def">
-            <div class="box-title">📌 شرایط پذیرش دستور (چهار شرط هم‌زمان)</div>
-            <ul>
-              <li>دستور قابل فهم باشد و زیردست آن را درک کند.</li>
-              <li>زیردستان معتقد باشند که دستور مغایر با هدف‌های سازمان نیست.</li>
-              <li>زیردستان معتقد باشند دستور با منافع شخصی آن‌ها همخوانی دارد.</li>
-              <li>زیردستان از نظر فکری و جسمی قادر به اجرای دستور باشند.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="sec" id="s-human">
-          <h3>❤️ مکتب روابط انسانی (رفتارگرایی)</h3>
-          <p class="lead">این مکتب از آنجا شکل گرفت که روش کلاسیک از نظر ایجاد هماهنگی در محل کار و فرآیند تولید کافی نبود، زیرا مردم همیشه الگوهای مورد انتظار را نداشتند.</p>
-          <h4>تحقیقات هاثورن (۱۹۲۴ تا ۱۹۳۳)</h4>
-          <p>سلسله‌تحقیقات مشهوری در شرکت برق وسترن (واحد هاثورن نزدیک شیکاگو) که رابطهٔ میزان نور با بهره‌وری کارگران را بررسی می‌کرد. نتایج آزمایش‌ها مبهم بود؛ تولید حتی وقتی نور کم می‌شد نیز افزایش می‌یافت. آزمایش‌های بعدی (تغییر دستمزد، استراحت، ساعت کار) نیز نتایج مبهم داد. <b>الیس مایو</b> و همکارانش دریافتند که زنجیرهٔ پیچیده‌ای از نگرش‌ها (نه صرفاً شرایط فیزیکی) باعث افزایش تولید و بهره‌وری می‌شود — مثل احساس مورد توجه بودن و سرپرستی منظم و مداوم. نتیجه: <b>گروه‌های کاری غیررسمی</b> اثرات مثبتی بر تولید، بازدهی و بهره‌وری دارند.</p>
-          <h4>آبراهام مازلو — سلسله‌مراتب نیازها</h4>
-          <p>نیاز انسان در پنج طبقه قرار می‌گیرد: در پایین‌ترین سطح نیازهای فیزیولوژیک و امنیتی، و در سطح بالاتر نیازهای مربوط به احترام و خودشکوفایی (مانند رشد شخصی و دارای اهمیت شدن). ابتدا باید نیازهای ردهٔ پایین ارضا شوند تا نیازهای ردهٔ بالاتر مطرح شوند.</p>
-          <h4>داگلاس مک‌گریگور — تئوری X و Y</h4>
-          <div class="duo">
-            <div class="col cons" style="background:var(--red-soft);">
-              <div class="col-title" style="color:var(--red);">تئوری X</div>
-              <p style="font-size:13.6px;margin:0;">مدیران فرض می‌کنند باید افراد را پیوسته با زور وادار به کار کرد.</p>
-            </div>
-            <div class="col pros">
-              <div class="col-title">تئوری Y</div>
-              <p style="font-size:13.6px;margin:0;">مدیران معتقدند افراد کار را نوعی فرصت می‌دانند و از تمام توان خود بدون کوتاهی استفاده می‌کنند.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec" id="s-systems">
-          <h3>🔗 نگرش سیستمی</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف سیستم</div>
-            <p>نگرش سیستمی، طرز فکری مجموعه‌نگر و کل‌گراست که مسائل را از زوایا و ابعاد گوناگون بررسی می‌کند و تأثیر و تأثر و تعامل عناصر تشکیل‌دهندهٔ یک سیستم را نسبت به یکدیگر و نسبت به نظام‌های بزرگ‌تر محیطی در نظر می‌گیرد. سیستم به زبان ساده یعنی یک کل سازمان‌یافته یا پیچیده، ترکیبی از چند چیز یا جزء که یک کل واحد را تشکیل می‌دهند.</p>
-          </div>
-          <h4>ویژگی‌های سیستم (برتالنفی)</h4>
-          <ul class="plain">
-            <li>هر سیستم از تعدادی اجزا، عناصر یا سیستم‌های فرعی تشکیل شده است.</li>
-            <li>بین اجزا و عناصر تشکیل‌دهندهٔ یک نظام، همبستگی و ارتباط متقابل وجود دارد.</li>
-            <li>مجموع اجزا یک کل واحد یا منظومهٔ پیچیده را تشکیل می‌دهند که خاصیتی بیش از مجموع خواص اجزای تشکیل‌دهندهٔ آن دارد.</li>
-            <li>هر سیستم دارای هدف یا هدف‌های معینی است که همهٔ اجزا برای تأمین آن‌ها فعالیت می‌کنند.</li>
-          </ul>
-          <div class="duo">
-            <div class="col cons" style="background:var(--teal-soft); border-color:#c7ddda;">
-              <div class="col-title" style="color:var(--teal);">سیستم بسته</div>
-              <p style="font-size:13.6px;margin:0;">مجموعه‌ای از عناصر وابسته که با محیط خارج ارتباط ندارد و داده‌ای از بیرون دریافت نمی‌کند. مثال: ساعت باتری‌دار.</p>
-            </div>
-            <div class="col pros">
-              <div class="col-title">سیستم باز</div>
-              <p style="font-size:13.6px;margin:0;">برای ادامهٔ حیات نیازمند ارتباط با محیط خارج است. مثال: بدن انسان؛ همهٔ سازمان‌ها سیستم بازند.</p>
-            </div>
-          </div>
-          <h4>۱۰ ویژگی سیستم‌های باز</h4>
-          <ol class="num-list teal">
-            <li>ورود مواد و انرژی (داده‌ها): مثل بنزین برای اتومبیل، غذا و اکسیژن برای انسان، نیروی انسانی برای سازمان.</li>
-            <li>تغییر شکل مواد و انرژی: مثلاً بدن نشاسته و قند را به گرما و حرکت تبدیل می‌کند.</li>
-            <li>تولید یا خدمت (ستاده‌ها): هر سیستم باز، خروجی به محیط می‌دهد.</li>
-            <li>گردش رویدادها: مبادلهٔ انرژی به‌صورت چرخهٔ تکراری درمی‌آید.</li>
-            <li>آنتروپی منفی: فرآیندی که با ورود انرژی بیش از نیاز برای تولید (ذخیره انرژی)، از نابودی سیستم جلوگیری می‌کند.</li>
-            <li>ورود اطلاعات، بازخور منفی و کدگذاری: بازخور منفی، مخابرهٔ انحرافات سیستم از برنامه و مأموریت‌های تعیین‌شده است (مثل ترموستات).</li>
-            <li>وضعیت ثابت و تعادل پویا: سیستم با ورود انرژی و جبران آنتروپی، ثبات خود را حفظ می‌کند، اما ممکن است در طول زمان شکل تغییر کند.</li>
-            <li>هم‌پایانی: امکان رسیدن به هدف نهایی از مسیرها و شرایط اولیهٔ متفاوت.</li>
-            <li>هم‌نیروزایی (سینرژی): کل بزرگ‌تر از مجموع اجزاست؛ ادارات جدا با اشتراک مساعی، بیشتر و باکیفیت‌تر از حالت جداگانه تولید می‌کنند.</li>
-            <li>مرزهای سیستم: در سیستم بسته مشخص و استوار، در سیستم باز قابل انعطاف است.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-boulding">
-          <h3>🪜 طبقه‌بندی سیستم‌ها بر اساس پیچیدگی — بولدینگ</h3>
-          <p class="lead">این طبقه‌بندی سلسله‌مراتبی است؛ قوانین طبقات پایین در طبقات بالا صدق می‌کند، اما هر طبقهٔ بالا ویژگی‌هایی دارد که طبقات پایین فاقد آن هستند.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>طبقه</th><th>نام</th><th>مثال</th></tr></thead>
-              <tbody>
-                <tr><td>۱</td><td>ساخت یا چارچوب (کالبدشناسی جهان)</td><td>نقشهٔ زمین، منظومهٔ شمسی، نمودار سازمانی</td></tr>
-                <tr><td>۲</td><td>سیستم‌های متحرک و سادهٔ دینامیک</td><td>دوچرخه، ماشین، موتور بخار</td></tr>
-                <tr><td>۳</td><td>سیستم‌های سایبرنتیک (کنترل با بازخور)</td><td>ترموستات (ساده)، کامپیوتر (پیشرفته)</td></tr>
-                <tr><td>۴</td><td>یاخته یا سلول (ساخت خودنگهدارنده)</td><td>مرز جدایی موجود زنده از جماد</td></tr>
-                <tr><td>۵</td><td>روییدنی یا گیاه</td><td>ساده‌ترین تقسیم کار بین سلول‌ها</td></tr>
-                <tr><td>۶</td><td>زندگی حیوانی (خودپویی و رفتار هدف‌دار)</td><td>گیرنده‌های اطلاعاتی مثل چشم و گوش</td></tr>
-                <tr><td>۷</td><td>انسان (خودآگاهی)</td><td>تنها موجودی که می‌داند که می‌داند</td></tr>
-                <tr><td>۸</td><td>سیستم سازمان اجتماعی</td><td>پیچیده‌ترین سیستم تحلیل‌شده؛ موضوع اصلی مدیریت</td></tr>
-                <tr><td>۹</td><td>دنیای ناشناخته‌ها</td><td>فراتر از قدرت شناخت فعلی علم بشر</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-contingency">
-          <h3>🎲 تئوری اقتضاء</h3>
-          <p>چارلز کیندل‌برگر، استاد مؤسسهٔ علم و صنعت ماساچوست، به پاسخ معروف <b>«آن بستگی دارد»</b> شهرت دارد. تئوری اقتضا مانند تئوری سیستم، بر رابطهٔ سازمان با محیط تأکید دارد؛ سازمان‌ها از نظر وسعت، اندازه، شکل قانونی، وضعیت تکنولوژیکی و نیروی انسانی با امکانات و محدودیت‌های محیطی مواجه‌اند و برای بقا باید خود را با آن‌ها تطبیق دهند.</p>
-          <div class="box tip">
-            <div class="box-title">🎯 نکتهٔ کلیدی</div>
-            <p>از نظر تئوری اقتضا، وظیفهٔ مدیران این است که مشخص کنند کدام تکنیک و روش در یک موقعیت خاص، تحت شرایط مشخص و در یک زمان معین، به بهترین وجه در نیل به هدف‌های مدیریت مؤثر واقع می‌شود؛ یعنی راه‌حل ثابتی برای همهٔ موقعیت‌ها وجود ندارد.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 3 ================= -->
-    <section class="chapter" id="ch3">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل سوم</span>
-        <h2><span class="chapter-numeral">۳</span> برنامه‌ریزی (Planning)</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-plan-history">
-          <h3>🕰️ تاریخچهٔ برنامه‌ریزی</h3>
-          <p class="lead">آثار به‌جامانده از انسان اولیه نشان می‌دهد که در هر زمانی نوعی برنامه‌ریزی صورت می‌گرفته — مثلاً در شکار گروهی، گردآوری افراد و ابزار و هدایت آنان. تمدن‌های باستان (چین، مصر، یونان، روم، ایران) نظام‌های برنامه‌ریزی داشتند که با اندیشهٔ دانشمندانی چون کنفوسیوس، سقراط، افلاطون و ارسطو شکل گرفت. برنامه‌ریزی گسترده در سطح یک کشور، به‌عنوان اولویتی مهم، به برنامه‌ریزی در اتحاد جماهیر شوروی سابق در دوران زمامداری استالین برمی‌گردد.</p>
-          <h4>برنامه‌ریزی در دنیای غرب</h4>
-          <ul class="plain">
-            <li>پس از سال ۱۵۰۰ میلادی، عقاید ماکیاولی مبتنی بر لزوم حداکثر استفاده از هر چیز در خدمت حاکم رواج یافت.</li>
-            <li>حدود سال ۱۶۵۰، لویی چهاردهم امپراتور فرانسه زندگی روزمره و حکومت را بر پایهٔ زمان‌بندی دقیق قرار داد.</li>
-            <li>در اواخر قرن هفدهم، برنامه‌ریزی با اهداف صرفاً اقتصادی متجلی شد؛ توماس هابز معتقد بود منافع افراد، انگیزهٔ واقعی حرکات و فعالیت آن‌هاست.</li>
-          </ul>
-        </div>
-
-        <div class="sec" id="s-decision">
-          <h3>🧠 تصمیم‌گیری و انواع آن</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف تصمیم‌گیری</div>
-            <p>تصمیم‌گیری یعنی شناسایی و اقدام یک عمل برای دست‌یافتن به یک مسئلهٔ خاص یا بهره‌برداری از یک فرصت؛ بخش مهمی از کار هر مدیر است. مسئله زمانی به وجود می‌آید که یک وضع موجود و واقعی با وضع یا حالت مطلوب متفاوت باشد.</p>
-          </div>
-          <p>ویلیام پوندز معتقد است غالباً فرآیند شناسایی مسئله به‌صورت غیررسمی و بر داوری‌ها و قضاوت‌های شهودی مبتنی است. <b>۴ وضع که مدیر متوجه وجود مسئله می‌شود:</b></p>
-          <ol class="num-list">
-            <li>وقتی اقدامات کنونی نسبت به تجربه‌های گذشته متفاوت باشد (الگوی عملکرد گذشته نقض یا برهم‌خورده).</li>
-            <li>وقتی اقدامات کنونی از برنامه‌های تعیین‌شده انحراف دارد یا متفاوت است.</li>
-            <li>وقتی سایر مردم باعث می‌شوند مدیر متوجه مسائل شود (مثلاً شکایت مشتریان).</li>
-            <li>وقتی عملکرد شرکت‌های رقیب از عملکرد سازمان بهتر است.</li>
-          </ol>
-          <p>دیوید بی گلیچر، مسئله را چیزی می‌داند که توانایی مدیریت در رسیدن به هدف‌ها را تهدید می‌کند، و فرصت را چیزی می‌داند که امکان دستیابی به بیش از هدف‌های موردنظر را می‌دهد. پیتر دراکر معتقد است <b>فرصت‌های موجود در سازمان</b> کلید اصلی موفقیت مدیر و سازمان‌اند.</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">تصمیم‌گیری برنامه‌ریزی‌شده (روتین)</div>
-              <p style="font-size:13.6px;margin:0;">امور جاری یا کم‌اهمیت که بر اساس سیاست‌ها و رویه‌های نوشته/نانوشته گرفته می‌شود؛ راه‌های زیادی برای انتخاب وجود ندارد و آزادی عمل فرد محدود می‌شود، اما با هدف صرفه‌جویی در زمان.</p>
-            </div>
-            <div class="col cons" style="background:var(--maroon-soft); border-color:#e3bcbc;">
-              <div class="col-title" style="color:var(--maroon-dark);">تصمیم‌گیری برنامه‌ریزی‌نشده</div>
-              <p style="font-size:13.6px;margin:0;">مربوط به مسائل پیش‌بینی‌نشده یا موارد اضطراری است که سیاست روشنی برای آن وجود ندارد؛ هرچه فرد به رده‌های بالاتر برسد، اهمیت این نوع تصمیم بیشتر می‌شود.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec" id="s-decision-cond">
-          <h3>🎯 شرایط تصمیم‌گیری</h3>
-          <p class="lead">شرایط تصمیم‌گیری روی یک طیف قرار می‌گیرند: از وضع مطمئن (قابل پیش‌بینی) تا وضع تشنج‌زا (غیرقابل پیش‌بینی).</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>شرایط</th><th>ویژگی</th></tr></thead>
-              <tbody>
-                <tr><td>اطمینان</td><td>از هدف‌ها به‌خوبی آگاهیم و دربارهٔ نتیجهٔ هر مسیر، اطلاعات دقیق و قابل سنجش و معتبر داریم.</td></tr>
-                <tr><td>ریسک</td><td>نمی‌توان نتیجهٔ حاصل از اقدام را قطعی پیش‌بینی کرد، اما اطلاعات کافی برای پیش‌بینی نوع احتمالی است که منجر به نتیجهٔ مطلوب می‌شود در دست است.</td></tr>
-                <tr><td>عدم اطمینان</td><td>هیچ‌گونه اطلاعی دربارهٔ نتایج حاصل از اقدامات در دست نیست. دو منشأ اصلی: عوامل خارج از سازمان که تقریباً کاملاً خارج از کنترل است، و ناتوانی مدیر در دستیابی به اطلاعات اساسی.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-rational">
-          <h3>🧭 فرآیند تصمیم‌گیری عقلایی (بخردانه) — ۴ مرحله</h3>
-          <div class="box example">
-            <div class="box-title">🔎 مرحلهٔ اول: بررسی موقعیت</div>
-            <p>شامل سه گام: <b>تعیین مسئله</b> (تعریف مسئله بر حسب هدف‌های سازمانی)، <b>تعیین علت</b> (چه تغییراتی مسئله را به‌وجود آورده؟ مدیر گاه باید به تجربه و قضاوت شهودی مراجعه کند)، و <b>تعیین اهداف</b> (کدام بخش از مسئله باید حل شود).</p>
-          </div>
-          <div class="box example">
-            <div class="box-title">💡 مرحلهٔ دوم: ارائهٔ راه‌حل‌ها</div>
-            <p>مرحله‌ای نسبتاً ساده در تصمیمات برنامه‌ریزی‌شده اما دشوارتر در تصمیمات برنامه‌ریزی‌نشده و پیچیده. برخی مدیران با «طوفان فکری» خلاقیت گروه را افزایش می‌دهند تا راه‌حل‌های فراوان (حتی غیرواقعی) به‌سرعت مطرح شود.</p>
-          </div>
-          <div class="box example">
-            <div class="box-title">⚖️ مرحلهٔ سوم: ارزیابی راه‌حل‌ها و انتخاب بهترین</div>
-            <p>با پاسخ به سه پرسش: آیا این راه‌حل عملی است؟ آیا راه‌حل رضایت‌بخش است؟ این راه‌حل چه اثراتی بر سایر بخش‌های سازمان خواهد داشت؟</p>
-          </div>
-          <div class="box example">
-            <div class="box-title">🚀 مرحلهٔ چهارم: اجرای تصمیم و نظارت بر امور</div>
-            <p>مدیران باید برای شرایط و مشکلات احتمالی در مسیر اجرا برنامه‌ریزی کنند؛ منابع باید تأمین و تخصیص یابد، بودجه و جدول‌های زمان‌بندی تدوین شود تا میزان پیشرفت ارزیابی گردد.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-good-plan">
-          <h3>✅ ویژگی‌های یک برنامه‌ریزی خوب</h3>
-          <ol class="num-list">
-            <li><b>هدف‌های روشن و قابل فهم:</b> هدف‌های کلی و مبهم مانند «تقویت روحیه» مدیران را به اقدامات مشخص هدایت نمی‌کنند؛ در صورت امکان اهداف باید به‌صورت کمّی و قابل سنجش تعیین شوند.</li>
-            <li><b>ساده و جامع:</b> ساده باشد تا همهٔ کارکنان اهمیت آن را درک و به‌آسانی اجرا کنند؛ جامع و مفصل باشد تا کلیهٔ جنبه‌های عملیاتی لازم برای تأمین هدف‌ها را در بر گیرد.</li>
-            <li><b>متعادل و قابل انعطاف:</b> منابع به‌طور متوازن بین وظایف مصرف شود (نه فدا شدن منافع کوتاه‌مدت به بلندمدت یا برعکس) و در برابر شرایط تغییریافته قابل تطبیق باشد.</li>
-            <li><b>محدودیت زمانی:</b> مدت مجاز برای تأمین هدف‌ها باید معقول و منطقی باشد؛ برنامه‌ریزی بلندمدت با عوامل نامطمئن بیشتری روبه‌روست.</li>
-            <li><b>همکاری کارکنان در تهیهٔ برنامه:</b> اگر برنامه به کارکنان تحمیل شود، خود را مسئول نمی‌دانند؛ مشارکت مرئوسان باعث تلاش صمیمانه برای موفقیت می‌شود.</li>
-            <li><b>وحدت برنامه‌ریزی (جنبهٔ انسانی):</b> برنامه‌ریزی نباید فقط بر منابع رسمی اقتصادی و فنی تکیه کند، بلکه باید جنبهٔ انسانی را نیز شایسته مد نظر قرار دهد.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-plan-types">
-          <h3>📑 انواع برنامه‌ها</h3>
-          <h4>برنامه‌های استراتژیک در برابر عملیاتی</h4>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ویژگی</th><th>برنامهٔ استراتژیک</th><th>برنامهٔ عملیاتی</th></tr></thead>
-              <tbody>
-                <tr><td>افق زمانی</td><td>چند سال تا چند دهه</td><td>معمولاً یک سال</td></tr>
-                <tr><td>دامنه</td><td>بر بسیاری از فعالیت‌ها اثر می‌گذارد</td><td>دامنهٔ محدود</td></tr>
-                <tr><td>شرح جزئیات</td><td>کلی و ساده بیان می‌شود</td><td>شرح تفصیلی، مستخرج از برنامهٔ استراتژیک</td></tr>
-                <tr><td>مخاطره</td><td>مخاطرهٔ بیشتر</td><td>مخاطرهٔ کمتر</td></tr>
-                <tr><td>ثبات ساختار سازمانی</td><td>منعطف و همراه با تغییر</td><td>ثبات نسبی</td></tr>
-                <tr><td>سطح تدوین</td><td>سطوح عالی سازمان</td><td>سطوح میانی و پایه</td></tr>
-                <tr><td>تأکید</td><td>اثربخشی (کارهای درست انجام شود)</td><td>کارایی (کارها درست انجام پذیرد)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h4>برنامه‌های یک‌بار مصرف در برابر چند‌بار مصرف</h4>
-          <p>برنامهٔ یک‌بار مصرف برای برآوردن نیاز در یک وضعیت منحصربه‌فرد و ویژه است؛ برنامه‌های چندبار مصرف همیشه در جریان‌اند و سیاست‌های عملیات تکراری را در سازمان فراهم می‌کنند.</p>
-        </div>
-
-        <div class="sec" id="s-central">
-          <h3>⚖️ برنامه‌ریزی متمرکز در برابر غیرمتمرکز</h3>
-          <p class="lead">برنامه‌ریزی متمرکز برگرفته از نظام سوسیالیستی و برنامه‌ریزی غیرمتمرکز ناشی از نظام کاپیتالیستی است. در نظام متمرکز، برنامه‌ریزی برای کل سیستم یک‌سان انجام و به همهٔ واحدها ابلاغ می‌شود؛ ارتباط یک‌طرفه از بالا به پایین است. در نظام غیرمتمرکز، تصمیمات در پایین‌ترین سطوح (واحدهای اجرایی) اتخاذ و به‌تدریج در سطوح بالاتر تکمیل می‌شود؛ ارتباط دوطرفه است.</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">✅ محاسن برنامه‌ریزی متمرکز</div>
-              <ul>
-                <li>تصمیم‌گیری سریع‌تر (توسط عدهٔ معدود)</li>
-                <li>مشکلات اجرایی مشابه و محدود در سراسر کشور</li>
-                <li>دستورالعمل‌های یکسان → صرفه‌جویی در هزینه‌ها</li>
-                <li>تربیت و تأمین نیروی انسانی سریع‌تر</li>
-                <li>بهره‌مندی یکسان از بودجه (وابستگی مالی به مرکز)</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">❌ معایب برنامه‌ریزی متمرکز</div>
-              <ul>
-                <li>عدم آشنایی تصمیم‌گیرندگان با شرایط محلی</li>
-                <li>نادیده‌گرفتن نیازهای محلی</li>
-                <li>نبود امکان بازخورد و اصلاح از سطوح پایین</li>
-                <li>عدم آزادی عمل واحدهای محلی در مسائل مالی/اداری</li>
-                <li>زیان ناشی از نقص برنامه، شامل کل کشور می‌شود</li>
-                <li>برنامه پیش از تصویب نهایی در یک واحد آزمایش نمی‌شود</li>
-              </ul>
-            </div>
-          </div>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">✅ محاسن برنامه‌ریزی غیرمتمرکز</div>
-              <ul>
-                <li>تصمیم‌گیرندگان با محیط سازمان آشنا هستند</li>
-                <li>امکان اصلاح نواقص برنامه‌های قبلی بهتر است</li>
-                <li>توجه بیشتر به نیازها و تفاوت‌های انسانی</li>
-                <li>توجه به نیازها و منابع محلی و منطقه‌ای</li>
-                <li>مشارکت مسئولان و مجریان در سطوح مختلف</li>
-                <li>ارتباط آسان‌تر بین مسئولان، برنامه‌ریزان و مجریان</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">❌ معایب برنامه‌ریزی غیرمتمرکز</div>
-              <ul>
-                <li>اختلاف نظرها و تفاوت سلیقه‌ها → دشواری تصمیم‌گیری</li>
-                <li>کندی و عدم هماهنگی در تصمیمات سطوح مختلف</li>
-                <li>مشکلات متنوع در ایجاد هماهنگی و ارتباط</li>
-                <li>نیاز به وسایل و مواد متنوع‌تر و فراوان‌تر</li>
-                <li>هزینهٔ بیشتر و دوباره‌کاری برای کل جامعه</li>
-                <li>لزوم ایجاد سازمانی برای نظارت و هماهنگی و وحدت‌دهی</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec" id="s-strategic">
-          <h3>🗺️ گام‌های اجرای برنامه‌ریزی استراتژیک</h3>
-          <div class="box tip">
-            <div class="box-title">۵ پرسش کلیدی برنامه‌ریزی استراتژیک</div>
-            <p>ما در حال حاضر در کجا هستیم؟ می‌خواهیم در کجا باشیم؟ چگونه می‌توانیم به آنجا برسیم؟ پیشرفت خود را چگونه اندازه‌گیری کنیم؟ پیشرفت خود را چگونه می‌توانیم پایش کنیم؟</p>
-          </div>
-
-          <h4>گام اول: برنامه‌ریزی برای برنامه‌ریزی استراتژیک</h4>
-          <p>اولین قدم، توافق بر انجام برنامه‌ریزی استراتژیک است. با سازماندهی و تعیین ساختار مناسب، تشکیل تیم برنامه‌ریزی و تقسیم کار، فرآیند پی‌گیری می‌شود. ترکیب هستهٔ اصلی تیم معمولاً <b>۵ تا ۷ نفر</b> است (رئیس و هیئت‌رئیسه، معاونان و مشاوران، مدیران مالی/بودجه و طرح/برنامه، مدیران آمار و اطلاعات و پژوهش، مدیران پرسنلی و پشتیبانی، مدیران میانی، کارکنان سطوح اجرایی)؛ سایر افراد از طریق کمیته‌های فرعی مشارکت می‌کنند.</p>
-
-          <h4>گام دوم: تحلیل وضعیت موجود سازمان (SWOT)</h4>
-          <p>ابزار اصلی این مرحله تحلیل <b>SWOT</b> است که شامل سه اقدام است:</p>
-          <ol class="num-list">
-            <li><b>ارزیابی محیط داخلی:</b> شناسایی نقاط قوت (Strengths) و ضعف (Weaknesses)، ارزیابی عملکرد و توان بالقوهٔ سازمان، منابع، ساختار سازمانی و برنامه‌ها.</li>
-            <li><b>ارزیابی محیط خارجی:</b> شناسایی فرصت‌ها (Opportunities) و تهدیدها (Threats) — رویدادها و روندهای اقتصادی، اجتماعی، فرهنگی، سیاسی، قانونی، دولتی و فناوری در محیط پیرامون سازمان.</li>
-            <li><b>شناسایی گروه‌های هدف و ذی‌نفعان:</b> مشتری (کسی که خدمات یا کالای سازمان را دریافت/مصرف می‌کند؛ شامل مشتری داخلی مثل کارکنان و خارجی) و گروه‌های ذی‌نفع (کسانی که انتظار یا تمایل دارند سازمان به سطح مشخصی از عملکرد نائل شود).</li>
-          </ol>
-
-          <h4>گام سوم: تعیین رسالت، دورنما، ارزش‌ها و هدف‌های کلی سازمان</h4>
-          <p><b>رسالت (Mission):</b> بیانیه‌ای جامع و مختصر از اهداف سازمان که ابزار مفیدی برای هدایت، برنامه‌ریزی و اجرا است. بیانیهٔ رسالت باید پاسخ دهد به: ما چه کسانی هستیم؟ چه کاری انجام می‌دهیم؟ برای چه کسانی؟ چرا این کار را انجام می‌دهیم؟ چرا منابع عمومی به این تلاش اختصاص یافته است؟</p>
-          <p><b>دورنما (چشم‌انداز):</b> تصویری قابل درک از آیندهٔ مطلوب سازمان که هدف هر فرد در سازمان محسوب می‌شود و مشارکت و تعهد لازم را برمی‌انگیزد.</p>
-          <p><b>ارزش‌ها:</b> باید در بیانیهٔ ارزش‌ها سه چیز دقیقاً مشخص شود: <b>فرآیندها</b> (نحوهٔ اداره سازمان و تصمیم‌گیری و ارائهٔ خدمات)، <b>مردم</b> (نحوهٔ رفتار با مردم و جمعیت تحت پوشش)، <b>عملکرد سازمان</b> (انتظارات مربوط به مسئولیت و کیفیت خدمات).</p>
-
-          <h4>گام چهارم: شناسایی مشکلات استراتژیک سازمان</h4>
-          <p>مسائل اساسی ناظر بر خط‌مشی سازمان که بر تعهدات، رسالت، ارزش‌ها یا سطح تولید و خدمت اثر می‌گذارد. یک مسئلهٔ استراتژیک باید سه عنصر داشته باشد: <b>۱)</b> توصیف کامل مسئله در یک پاراگراف به‌شکل سؤال، <b>۲)</b> عواملی که مسئله را به خط‌مشی قابل‌قبول تبدیل می‌کنند (ارتباط با دورنما، رسالت، ارزش‌ها یا نقاط قوت/ضعف داخلی و فرصت‌ها/تهدیدهای خارجی)، <b>۳)</b> نتایج و بازتاب ناشی از عدم موفقیت در برخورد مناسب با مسئله.</p>
-
-          <h4>گام پنجم: تعیین اهداف و مقاصد سازمان</h4>
-          <p><b>الف) اهداف (Goals):</b> تلاش‌های لازم برای نیل به موقعیت آینده، تحقق رسالت و دورنما و تبدیل نتایج ارزیابی محیط داخلی/خارجی به نتایج معنی‌دار را متمرکز می‌کند؛ نتایج مطلوبی که قرار است بعد از سه سال حاصل شود را شرح می‌دهد.</p>
-          <p><b>ب) مقاصد (Targets):</b> اجزای قابل‌سنجش‌تر و اختصاصی‌تر برای نیل به اهداف؛ برخلاف اهداف که کلی‌ترند، مقاصد کمّی‌تر و در چارچوب زمانی قابل ردیابی‌اند.</p>
-
-          <h4>گام ششم: تدوین استراتژی‌های سازمانی</h4>
-          <p>استراتژی، راه و روش (چگونگی) دستیابی به اهداف است؛ اهداف جهت حرکت را مشخص می‌سازند. یک امر استراتژی باید حداقل سه شرط داشته باشد: <b>بلندمدت</b> باشد، در <b>محیط رقابتی</b> باشد، و <b>جنبهٔ حیاتی</b> داشته باشد.</p>
-
-          <h4>گام هفتم: انتخاب شاخص‌های سنجش و پایش عملکرد سازمان</h4>
-          <p><b>الف) انواع شاخص‌های سنجش عملکرد:</b></p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>نوع شاخص</th><th>توضیح</th><th>مثال</th></tr></thead>
-              <tbody>
-                <tr><td>شاخص داده / ورودی</td><td>مقدار منابع مورد نیاز برای ارائهٔ خدمات (نیروی انسانی، مواد، تجهیزات، لوازم)</td><td>تعداد افراد شاغل در بخش جراحی</td></tr>
-                <tr><td>شاخص ستانده / خروجی</td><td>مقدار خدمات ارائه‌شده؛ تمرکز بر سطح فعالیت و حجم کار</td><td>تعداد جراحی‌های انجام‌شده</td></tr>
-                <tr><td>شاخص نتیجه</td><td>پی‌آمد و آثار بلندمدت نیل برنامه به اهداف؛ اطلاعات معمولاً کمّی‌سازی آن سخت است</td><td>درصد بیمار بهبودیافته</td></tr>
-                <tr><td>شاخص کارایی</td><td>نسبت بازده مصرف‌شده (هزینهٔ هر واحد به ستانده، نسبت ستانده به داده)</td><td>هزینهٔ هر واحد کالا/خدمت</td></tr>
-                <tr><td>شاخص کیفیت</td><td>اثربخشی فعالیت‌ها در تأمین انتظارات ذی‌نفعان؛ شامل اعتبار، صحت، قابلیت اعتماد و کفایت خدمات</td><td>درصد داده‌های صحیح وارد کامپیوتر</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><b>ب) تدوین نظام پایش (Monitoring):</b> گزارش پیشرفت عملکردها باید در فواصل زمانی منظم (ماهانه یا فصلی) به‌صورت جداول اطلاعات یا نمودار ارائه شود تا مبنایی برای ارزشیابی دوره‌ای برنامهٔ استراتژیک و اصلاح سیاست‌ها، رویه‌ها، اهداف و مقاصد فراهم شود.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 4 ================= -->
-    <section class="chapter" id="ch4">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل چهارم</span>
-        <h2><span class="chapter-numeral">۴</span> سازماندهی (Organizing)</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-org-def">
-          <h3>🧱 تعریف و گام‌های سازماندهی</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف</div>
-            <p>سازماندهی عبارت است از گروه‌بندی فعالیت‌ها برای رسیدن به هدف‌ها و واگذاری مسئولیت گروه‌ها به مدیران، با تفویض اختیارات لازم به‌منظور اِعمال نظارت و تأمین هماهنگی همهٔ جانبه در ساخت سازمانی مؤسسه. اگر دو یا چند نفر به‌طریقی هماهنگ‌شده برای رسیدن به هدف‌های مشترک همکاری کنند، یک سازمان به شکل ساده تشکیل داده‌اند. سازماندهی فرآیندی مستمر از مدیریت است.</p>
-          </div>
-          <p class="lead">مدیر هنگام تصمیم‌گیری دربارهٔ سازماندهی، ناگزیر ۴ گام اصلی برمی‌دارد:</p>
-          <ol class="num-list">
-            <li><b>تقسیم کار:</b> تمام بار موجود را به کارهای ویژه تقسیم می‌کند تا افراد یا گروه‌های خاص بتوانند به‌شیوهٔ عاقلانه انجام دهند.</li>
-            <li><b>گروه‌بندی:</b> کارها را به شیوه‌ای منطقی و کارا در هم ادغام می‌کند.</li>
-            <li><b>سلسله‌مراتب اختیارات سازمانی:</b> مشخص می‌کند هر فرد باید گزارش خود را به چه کسی بدهد.</li>
-            <li><b>هماهنگی:</b> فعالیت‌های گروه‌ها و واحدهای سازمانی را یکپارچه می‌کند تا واحد کل به‌طور مؤثر نظارت شود.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-division">
-          <h3>✂️ تقسیم کار</h3>
-          <div class="box example">
-            <div class="box-title">📖 مثال کلاسیک — آدام اسمیت</div>
-            <p>آدام اسمیت در کتاب «ثروت ملل» کارخانهٔ سوزن‌سازی را شرح داد: با تقسیم کار بین ۱۰ نفر، روزانه ۴۸۰۰۰ سوزن تولید می‌شد؛ اگر یک نفر به‌تنهایی همهٔ کارها را انجام می‌داد، حداکثر ۲۰ سوزن در روز تولید می‌کرد.</p>
-          </div>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">✅ مزیت تقسیم کار</div>
-              <p style="font-size:13.6px;margin:0;">هیچ‌کس از نظر جسمی یا روانی توانایی انجام همهٔ کارهای یک فعالیت پیچیده را ندارد؛ تقسیم کار موجب سادگی کار، یادگیری سریع‌تر و تخصص‌یابی می‌شود و به‌عقیدهٔ بسیاری، موجب پیدایش تمدن شده است.</p>
-            </div>
-            <div class="col cons">
-              <div class="col-title">❌ نقاط ضعف تقسیم کار</div>
-              <p style="font-size:13.6px;margin:0;">اگر کارها به گام‌های بسیار کوچک تقسیم شوند، مسئلهٔ «ازخودبیگانگی» (از دست دادن معنا و احساس کنترل بر کار) مطرح می‌شود. کارل مارکس بیان کرد که تقسیم کار موجب لطمه به غرور افراد می‌شود و در مراحل بعد به کسالت، خستگی، ناکارآیی و افزایش غیبت می‌انجامد.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec" id="s-depart">
-          <h3>🗂️ انواع گروه‌بندی (دپارتمانتالیزیشن) — ۷ نوع</h3>
-          <p class="lead">پس از تعیین وظایف، گروه‌بندی نتیجهٔ تصمیماتی است که مدیران دربارهٔ فعالیت‌ها می‌گیرند تا شغل‌های هم‌گون را در گروه‌های هماهنگ قرار دهند.</p>
-
-          <h4>۱. سازماندهی بر مبنای تعداد</h4>
-          <p>روش مهمی که در عشایر، قبایل و ارتش‌ها به کار می‌رفت؛ فقط تعداد افراد زیر نظر یک فرمانده اهمیت دارد نه نوع کار. با پیشرفت تکنولوژی و نیاز به تخصص، اهمیت این روش کاهش یافته و امروزه فقط در پایین‌ترین سطوح سازمانی (مانند ارتش) کاربرد دارد.</p>
-
-          <h4>۲. سازماندهی برحسب زمان (نوبت کاری)</h4>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">مزایا</div>
-              <ul>
-                <li>ارائهٔ خدمات محدود به ساعت کار روزانه نیست (شبانه‌روزی)</li>
-                <li>امکان ادامهٔ کار در فرآیندهای غیرقابل توقف (مانند صنایع فولاد)</li>
-                <li>استفادهٔ بیشتر از ماشین‌آلات در طرح‌های سرمایه‌بر</li>
-                <li>فراهم‌کردن امکان کار برای افرادی که روزها نمی‌توانند (مانند دانشجویان)</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">معایب</div>
-              <ul>
-                <li>نظارت مؤثر در شب دشوار است</li>
-                <li>خستگی ناشی از تغییر پیوستهٔ نوبت از روز به شب</li>
-                <li>مشکلات هماهنگی و ارتباطات هنگام تغییر نوبت (مثلاً پرستاران)</li>
-                <li>افزایش هزینهٔ عرضهٔ خدمت یا تولید کالا (پرداخت فوق‌العادهٔ نوبت‌کاری)</li>
-              </ul>
-            </div>
-          </div>
-
-          <h4>۳. سازماندهی برحسب وظیفه یا تخصص</h4>
-          <p>تمام کارکنانی که عملیات مشابه انجام می‌دهند در یک قسمت متمرکز شده و زیر نظر یک مدیر کار می‌کنند (مثلاً امور مهندسی، تولید و فروش در یک کارخانه؛ آسیب‌شناسی و رادیولوژی در بیمارستان).</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">مزایا</div>
-              <ul>
-                <li>حداکثر استفاده از پیشرفت‌های فنی و حرفه‌ای؛ اعمال بهتر اصل تقسیم کار</li>
-                <li>اطمینان از توجه مدیران عالی‌رتبه به فعالیت‌های اساسی</li>
-                <li>حمایت مدیران از مدیران مسئول اجرای عملیات</li>
-                <li>صرفه‌جویی در استفاده از وسایل و ماشین‌آلات متمرکز</li>
-                <li>زمینهٔ مناسب برای اِعمال کنترل و نظارت</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">معایب</div>
-              <ul>
-                <li>در سازمان‌های بزرگ، تمرکز امور موجب کندی عملیات می‌شود</li>
-                <li>مشکلات ناشی از تفکیک عملیات تخصصی در هر مرحله و توالی آن‌ها</li>
-                <li>ابداع و ابتکار محدود، چون حدود فعالیت‌ها به نوع تخصص وابسته است</li>
-              </ul>
-            </div>
-          </div>
-
-          <h4>۴. سازماندهی برحسب مناطق جغرافیایی</h4>
-          <p>برای مؤسساتی که حوزهٔ عملیاتی وسیع دارند یا فعالیت‌هایشان پراکنده است مناسب است (مثل شهرداری‌ها، کلانتری‌ها، بانک‌ها).</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">مزایا</div>
-              <ul>
-                <li>اشتراک مساعی محلی در اتخاذ تصمیمات و بهبود هماهنگی منطقه</li>
-                <li>توجه به نیاز و مسائل بازارهای محلی خاص</li>
-                <li>انتخاب نیروی انسانی آشنا با موقعیت منطقه</li>
-                <li>کاهش هزینهٔ حمل‌ونقل و زمان تحویل کالا</li>
-                <li>زمینهٔ مناسب برای اشتغال و بهبود وضع محلی</li>
-                <li>زمینهٔ مساعد برای آموزش مدیران</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">معایب</div>
-              <ul>
-                <li>نیازمند افراد بیشتری با توانایی مدیریت (کمبود آن رشد را محدود می‌کند)</li>
-                <li>دوباره‌کاری در امور ستادی (خرید، کارگزینی، حسابداری در هر منطقه)</li>
-                <li>هزینهٔ بیشتر ناشی از این دوباره‌کاری‌ها</li>
-                <li>دشواری کنترل فعالیت‌های واحدهای محلی برای مدیریت بالای سازمان</li>
-              </ul>
-            </div>
-          </div>
-
-          <h4>۵. سازماندهی برحسب ارباب رجوع یا مشتری</h4>
-          <p>وقتی هر دستهٔ مشتری برای دریافت خدمات یا کالای موردنظر به واحدی زیر نظر یک مدیر مراجعه می‌کند (مثلاً بنیاد امور مهاجرین جنگ تحمیلی، یا واحدهای فروش لباس مردانه/زنانه).</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">مزایا</div>
-              <ul>
-                <li>تأمین نیازهای متنوع و وسیع مشتریان با یک تماس</li>
-                <li>سرعت بیشتر در انجام امور مربوطه</li>
-                <li>کسب مهارت و خبرگی کارکنان در تماس مکرر با یک نوع مشتری</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">معایب</div>
-              <ul>
-                <li>عدم امکان استفادهٔ حداکثری از تحصیلات و تخصص (اگر حجم فعالیت کم باشد)</li>
-                <li>عدم امکان تشکیل سازمان خاص برای هر دستهٔ کوچک از مشتریان</li>
-              </ul>
-            </div>
-          </div>
-
-          <h4>۶. سازماندهی برحسب نوع محصول</h4>
-          <p>وقتی دامنهٔ عملیات و تنوع کالا زیاد شود، ترکیب سازمان برحسب نوع محصول ضرورت می‌یابد؛ اختیارات وسیع اجرایی مربوط به هر محصول به یک مدیر تفویض می‌شود.</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">مزایا</div>
-              <ul>
-                <li>استفاده از سرمایه‌گذاری‌های تخصصی و مهارت‌ها</li>
-                <li>زمینهٔ توسعه و تنوع محصولات</li>
-                <li>تسهیل هماهنگی فعالیت‌های تخصصی مربوط به تولید یک محصول</li>
-                <li>آموزش مدیران تولید برای احراز مقامات بالاتر</li>
-              </ul>
-            </div>
-            <div class="col cons">
-              <div class="col-title">معایب</div>
-              <ul>
-                <li>نیاز به افراد بیشتر با تمام توانایی‌های مدیریت</li>
-                <li>افزایش کارکنان ستادی برای خدمات تکراری به هر واحد</li>
-                <li>دشواری اِعمال کنترل از سوی مدیریت بالای سازمان</li>
-              </ul>
-            </div>
-          </div>
-
-          <h4>۷. سازماندهی برحسب پروژه</h4>
-          <p>تمهیدی موقتی که به‌سبب نیاز به برنامه‌ریزی‌های وسیع، تحقیقات و ضرورت هماهنگی بین فعالیت‌های تخصصی گوناگون استفاده می‌شود؛ بیشتر در صنایع نظامی و شرکت‌های مقاطعه‌کاری کاربرد دارد. ارتباطات هم به‌صورت عمودی و هم افقی جریان دارد و تا پایان پروژه ادامه می‌یابد.</p>
-          <p><b>دلایل توجه به این نوع سازماندهی:</b> پروژه‌ها هدف نهایی مشخص و معین دارند؛ فعالیت‌های مدیران و سرپرستان منحصراً در جهت انجام پروژه صورت می‌گیرد؛ وابستگی فعالیت‌های مربوط به انجام پروژه‌ها غالباً زیاد است.</p>
-        </div>
-
-        <div class="sec" id="s-span">
-          <h3>📏 حیطهٔ نظارت و فرمول گریکوناس</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف</div>
-            <p>حیطهٔ نظارت (قلمرو یا حیطهٔ کنترل مدیریت) یعنی تعداد افراد و زیردستانی که مستقیماً گزارش کار خود را به یک مدیر خاص می‌دهند.</p>
-          </div>
-          <p>دانشمندان مدیریت توصیه کرده‌اند تعداد افراد در سطوح بالای سازمان <b>۴ تا ۸ نفر</b> و در سطوح پایین <b>۸ تا ۱۵ نفر</b> باشد. ژنرال سِر جان میلتون (جنگ جهانی اول، جبههٔ گالیپولی) اولین‌بار گفت انسان می‌تواند ۳ تا ۶ نفر را سرپرستی کند. گریکوناس این نظر را با یک فرمول ریاضی بیان کرد:</p>
-          <div class="quote">فرمول گریکوناس: N = n(2<sup>n−1</sup> + n − 1) — که n تعداد زیردستان و N تعداد روابط سازمانی است.</div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>تعداد زیردستان (n)</th><th>تعداد روابط (N)</th></tr></thead>
-              <tbody>
-                <tr><td>۱</td><td>۱</td></tr>
-                <tr><td>۲</td><td>۶</td></tr>
-                <tr><td>۳</td><td>۱۸</td></tr>
-                <tr><td>۴</td><td>۴۴</td></tr>
-                <tr><td>۵</td><td>۱۰۰</td></tr>
-                <tr><td>۶</td><td>۲۲۲</td></tr>
-                <tr><td>۷</td><td>۴۹۰</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box note">
-            <div class="box-title">⚠️ سه محدودیت نظریهٔ گریکوناس</div>
-            <p>۱) فرمول تعداد روابط ممکن را نشان می‌دهد نه تعدادی که در عمل تحقق می‌یابد. ۲) فرض کرده تمام روابط با توزیع فراوانی مساوی به وقوع می‌پیوندد. ۳) فرض کرده تمام روابط با شدت و قوت یکسان انجام می‌شود — در حالی‌که روابط سازمانی واقعی با این مفروضات فاصلهٔ قابل‌ملاحظه‌ای دارند.</p>
-          </div>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">سازمان افقی (حیطهٔ نظارت وسیع)</div>
-              <p style="font-size:13.6px;margin:0 0 6px;"><b>مزایا:</b> زیردستان با دقت انتخاب می‌شوند، مجاری ارتباطات کوتاه‌تر است، مقامات مجبور به تفویض اختیار می‌شوند.</p>
-              <p style="font-size:13.6px;margin:0;"><b>معایب:</b> هماهنگی دشوار می‌شود؛ اِعمال کنترل و نظارت ضعیف می‌گردد و نیازمند مدیران بسیار کاردان است.</p>
-            </div>
-            <div class="col cons" style="background:var(--teal-soft); border-color:#c7ddda;">
-              <div class="col-title" style="color:var(--teal);">سازمان عمودی (حیطهٔ نظارت محدود)</div>
-              <p style="font-size:13.6px;margin:0 0 6px;"><b>مزایا:</b> هماهنگی بهتر و سریع‌تر برقرار می‌شود.</p>
-              <p style="font-size:13.6px;margin:0;"><b>معایب:</b> افزایش سطوح مدیریت، افزایش هزینه، و طولانی‌شدن مجاری ارتباطات بین سطوح بالا و پایین سازمان.</p>
-            </div>
-          </div>
-          <h4>۱۰ عامل مؤثر در تعیین حیطهٔ نظارت</h4>
-          <ol class="num-list gold">
-            <li>تشابه وظایف: هرچه وظایف زیردستان مشابه‌تر باشد، تعداد بیشتری زیر نظر یک مدیر قرار می‌گیرد.</li>
-            <li>پیچیدگی وظایف: وظایف پیچیده نیازمند سرپرستی و نظارت مداوم است.</li>
-            <li>نزدیکی محل جغرافیایی: هرچه محل کار کارکنان به هم نزدیک‌تر باشد، نظارت آسان‌تر است.</li>
-            <li>فرماندهی و هماهنگی: نیاز به هماهنگی مستمر، تعداد زیردستان قابل نظارت را کاهش می‌دهد.</li>
-            <li>ویژگی‌های زیردستان: کارکنان آموزش‌دیده و باتجربه به نظارت کمتری نیاز دارند.</li>
-            <li>وجود کارشناسان ستادی: کمک کارشناسان، امکان توسعهٔ حیطهٔ نظارت را فراهم می‌کند.</li>
-            <li>تفویض اختیار: با تفویض اختیار، وقت و تماس لازم با سرپرست کاهش می‌یابد.</li>
-            <li>روشنی برنامه‌ها: برنامه‌های واضح، وقت کمتری برای نظارت لازم دارند.</li>
-            <li>استفاده از استانداردهای عینی: انحرافات را سریع مشخص کرده و از تماس مستقیم می‌کاهد.</li>
-            <li>فنون ارتباطات: به‌کارگیری مؤثر فنون ارتباطی، در وقت سرپرستان صرفه‌جویی می‌کند.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-authority">
-          <h3>🔑 اختیار، قدرت و منابع قدرت</h3>
-          <div class="box def">
-            <div class="box-title">📌 اختیار در برابر قدرت</div>
-            <p><b>اختیار</b> به حقوق ذاتی مقام مدیریتی اطلاق می‌شود تا دستور دهد و متوقع باشد که دستوراتش اطاعت شود؛ نوعی قدرت مشروع و رسمی است که در ساختار سازمانی جای گرفته است و به موقعیت (نه شخص) وابسته است. <b>قدرت</b> توانایی افراد یا گروه‌ها در تحمیل عقاید و ارزش‌های خود بر دیگران یا وادار کردن آنان به انجام یا ترک عملی است؛ اختیار نوعی قدرت وابسته به جایگاه سازمانی است.</p>
-          </div>
-          <h4>۵ منبع قدرت (جان فرنچ و برترام راون)</h4>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>نوع قدرت</th><th>توضیح</th></tr></thead>
-              <tbody>
-                <tr><td>قدرت مبتنی بر پاداش</td><td>توانایی دادن پاداش به فرد دیگر به سبب اجرای دستور یا انجام کار</td></tr>
-                <tr><td>قدرت مبتنی بر زور (اجبار)</td><td>توانایی تنبیه زیردست به سبب انجام‌ندادن کار؛ روی دیگر (منفی) قدرت پاداش</td></tr>
-                <tr><td>قدرت قانونی</td><td>حقی که زیردست برای رئیس یا مقام بالاتر قائل است تا دستور دهد، بر مبنای پذیرش قانونی</td></tr>
-                <tr><td>قدرت مبتنی بر تخصص</td><td>ناشی از دانش یا تخصص ویژهٔ اِعمال‌کنندهٔ نفوذ که فرد یا گروه تحت نفوذ فاقد آن است</td></tr>
-                <tr><td>قدرت مرجع (مرجعیت)</td><td>تمایل فرد یا گروه به الگو قرار دادن یا تقلید از شخصی صاحب‌قدرت (مانند مدیران آگاه و جذاب)</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-delegation">
-          <h3>🎁 تفویض اختیار</h3>
-          <p class="lead">وقتی مدیران تفویض اختیار می‌کنند باید مسئولیت متناسب با آن را نیز واگذار کنند؛ دادن اختیار بدون مسئولیت، زمینه‌ساز سوءاستفاده است.</p>
-          <h4>۴ مزیت تفویض اختیار</h4>
-          <ol class="num-list">
-            <li><b>تسریع در تصمیم‌گیری:</b> با واگذاری اختیار به مسئولان، تصمیمات متناسب با موقعیت و محل عملیات سریع‌تر اتخاذ می‌شود.</li>
-            <li><b>تخصیص زمان بیشتر برای برنامه‌های استراتژیک:</b> مدیران رده‌بالا از درگیری در تصمیمات روزمره رها شده و به مسائل مهم‌تر می‌پردازند.</li>
-            <li><b>تفویض اختیار به‌عنوان عامل انگیزش:</b> کارکنان نسبت به کار احساس تعهد و رضایت بیشتری می‌کنند و روحیهٔ آن‌ها تقویت می‌شود.</li>
-            <li><b>زمینهٔ آموزش و تقویت توانایی‌های مدیریتی:</b> زیردستان تجربهٔ تصمیم‌گیری کسب می‌کنند تا هنگام ارتقا آمادگی داشته باشند.</li>
-          </ol>
-          <div class="duo">
-            <div class="col cons">
-              <div class="col-title">❌ چرا مدیران تفویض اختیار نمی‌کنند</div>
-              <ul>
-                <li>معتقدند خودشان در انجام وظایف از زیردستان تواناترند</li>
-                <li>نداشتن اعتماد و اطمینان کافی به زیردستان</li>
-                <li>ناتوانی مدیر در راهنمایی و توضیح سیستماتیک به زیردستان</li>
-                <li>احساس عدم امنیت (ترس از رقابت زیردستان و از دست دادن قدرت)</li>
-                <li>فقدان اطمینان از کفایت نظام کنترل برای بررسی نتایج تفویض</li>
-              </ul>
-            </div>
-            <div class="col cons" style="background:var(--maroon-soft); border-color:#e3bcbc;">
-              <div class="col-title" style="color:var(--maroon-dark);">❌ چرا زیردستان اختیار را نمی‌پذیرند</div>
-              <ul>
-                <li>ترس از سرزنش یا اخراج به سبب اتخاذ تصمیمات غلط</li>
-                <li>نبود انگیزهٔ کافی (پاداش، حقوق، فرصت ترفیع ناکافی)</li>
-                <li>نداشتن اعتماد به توانایی خود در انجام وظیفه</li>
-              </ul>
-            </div>
-          </div>
-          <h4>چگونگی غلبه بر موانع تفویض اختیار</h4>
-          <ol class="num-list teal">
-            <li>تفویض اختیار باید کامل، روشن و ترجیحاً کتبی باشد.</li>
-            <li>انتخاب مناسب و آموزش کافی کارکنان پیش از تفویض اختیار.</li>
-            <li>ایجاد انگیزه در زیردستان (پاداش، ترفیع، شرایط کاری بهتر).</li>
-            <li>اغماض در برابر اشتباهات زیردستان و تشویق به‌جای تنبیه سخت.</li>
-            <li>استقرار کنترل کافی (مثل گزارش‌های هفتگی) بدون نظارت مداوم مستقیم.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-chart">
-          <h3>🗺️ نمودار سازمانی</h3>
-          <p>نمودار سازمانی، ترکیب رسمی سازمان را منعکس می‌کند و روابط، اختیارات، مسئولیت‌ها و کانال‌های ارتباطی را نشان می‌دهد. مانند نقشهٔ راه، ابزاری ایستا است که یک فرآیند پویا (خود سازمان) را در یک زمان مشخص نشان می‌دهد و باید همراه با تغییر واحدهای سازمانی به‌روزرسانی شود.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>کاربرد نمودار سازمانی</th><th>توضیح</th></tr></thead>
-              <tbody>
-                <tr><td>وسیلهٔ شناسایی</td><td>پاسخ به سؤالاتی مثل «من چه‌کاره‌ام؟»، «چه وظایفی دارم؟»، «در برابر چه کسی مسئولم؟»</td></tr>
-                <tr><td>وسیلهٔ برقراری ارتباطات</td><td>مجاری ارتباطات و جریان اطلاعات داخل سازمان را تعیین می‌کند</td></tr>
-                <tr><td>نمایانگر مقام و مرتبهٔ سازمانی</td><td>هرچه فرد در ردهٔ بالاتری قرار گیرد، مقام و مرتبهٔ او بالاتر تلقی می‌شود</td></tr>
-                <tr><td>وسیلهٔ طرح سازمان</td><td>ابزار طراحی و بازطراحی روابط و فعالیت‌های سازمان در صورت نیاز به تغییر</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box note">
-            <div class="box-title">⚠️ محدودیت نمودار سازمانی</div>
-            <p>اساسی‌ترین محدودیت این است که نمودار سازمانی، یک مدل ایستا از فرآیند پویای عکس‌العمل‌های انسانی است؛ فقط عکسی فوری از بخشی از سازمان در زمان مشخص است، نه خودِ سازمان.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 5 ================= -->
-    <section class="chapter" id="ch5">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل پنجم</span>
-        <h2><span class="chapter-numeral">۵</span> رهبری (Leadership)</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-lead-def">
-          <h3>👑 تعریف رهبری و نظریهٔ صفات ذاتی</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف</div>
-            <p>رهبری عبارت است از عمل اثرگذاری بر افراد به‌طوری‌که از روی تمایل و علاقه برای دستیابی به هدف‌های گروهی تلاش کنند؛ یا فرآیند نفوذگذاری بر مردم به‌طوری‌که از روی میل و اشتیاق کوشش‌هایشان را برای رسیدن به هدف‌های گروهی متمرکز کنند. فرآیند رهبری تابعی است از رهبر (Leader)، پیرو (Follower) و سایر متغیرهای موقعیت (Situation).</p>
-          </div>
-          <p>پیتر دراکر تأکید می‌کند مدیران (رهبران سازمان‌ها) منبع اصلی و نادر هر مؤسسه‌اند. تا اواسط قرن حاضر، شیوهٔ متداول در مطالعهٔ رهبری، تأکید بر <b>صفات یا ویژگی‌های ذاتی رهبر</b> بود (نیروی جسمانی، هوش، ظاهر مناسب، اعتماد به نفس و ثبات عاطفی). رالف استاگدیل تحقیقات زیادی در این زمینه انجام داد.</p>
-          <div class="box tip">
-            <div class="box-title">⚠️ اشکالات نظریهٔ صفات</div>
-            <p>۱) فهرست خصوصیات مهم پایان‌ناپذیر است و هرساله ویژگی‌های جدید به آن افزوده می‌شود. ۲) نمرات آزمون خصائص به‌تنهایی رهبری مؤثر را پیش‌بینی نمی‌کند؛ ترکیبی از ویژگی‌ها و الگوی رفتار مؤثر تا حد زیادی به موقعیت بستگی دارد.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-lead-styles">
-          <h3>🎨 سبک‌های رهبری بر اساس اِعمال اختیار</h3>
-          <p class="lead">پیوستار سبک رهبری، دامنه‌ای دارد که از رهبری قویاً مثبت تا رهبری قویاً منفی در تغییر است. رهبران مثبت روی اعطای پاداش‌های مادی و معنوی تأکید می‌کنند؛ رهبران منفی روی تنبیه، تهدید و ارعاب.</p>
-          <div class="duo">
-            <div class="col pros">
-              <div class="col-title">😀 رهبران مثبت</div>
-              <p style="font-size:13.6px;margin:0;">تأکید بر پاداش‌های مادی و معنوی؛ تعلیم بهتر، استقلال بیشتر → رضایت شغلی و عملکرد بالاتر.</p>
-            </div>
-            <div class="col cons">
-              <div class="col-title">😠 رهبران منفی</div>
-              <p style="font-size:13.6px;margin:0;">تأکید بر تنبیه، تهدید و ارعاب (توبیخ، برکناری، کسر حقوق، اخراج)؛ عملکرد قابل‌قبول اما هزینهٔ انسانی بالا.</p>
-            </div>
-          </div>
-          <p class="lead">سبک‌های رهبری بر اساس چگونگی اِعمال اختیار به سه دستهٔ متمایز تقسیم می‌شوند:</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>سبک</th><th>تعریف</th><th>مزایا</th><th>معایب</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td>استبدادی</td>
-                  <td>اختیار و تصمیم‌گیری نزد رهبر متمرکز است؛ خودش چارچوب کار زیردستان را تعیین می‌کند.</td>
-                  <td>مفید برای کارکنان تازه‌کار یا بی‌تجربه؛ مؤثر در بحران و شرایط اضطراری با نیاز به تصمیم فوری؛ مناسب وقتی سلسله‌مراتب و تقسیم کار کاملاً روشن است</td>
-                  <td>ارتباط یک‌طرفه بدون بازخور → سوءتفاهم؛ نامناسب برای مسائل پیچیدهٔ فنی/اجتماعی؛ کاهش تعهد کارکنان به اهداف سازمان؛ نامناسب وقتی کار تیمی لازم است</td>
-                </tr>
-                <tr>
-                  <td>دموکراتیک</td>
-                  <td>مبتنی بر اشتراک مساعی؛ رهبر با کارکنان مشورت می‌کند و اختیار به‌طور غیرمتمرکز اِعمال می‌شود.</td>
-                  <td>افزایش رضایت و بازدهی؛ ارتقای قدر و منزلت کارکنان؛ افزایش تعهد به تغییر سازمانی؛ ترویج اعتماد و همکاری؛ تقویت روحیه</td>
-                  <td>نیازمند شرایط مطلوب (کارکنان سازمان‌یافته و تحصیل‌کرده)؛ فرض همسویی اهداف فردی و سازمانی همیشه معتبر نیست؛ احساس بیگانگی برخی اعضا؛ وقت‌گیر بودن و دشواری تصمیم‌گیری</td>
-                </tr>
-                <tr>
-                  <td>آزاد (عدم مداخله)</td>
-                  <td>رهبر از اِعمال قدرت و دخالت در کار پرهیز می‌کند و به گروه متکی است؛ فقط نقش هماهنگ‌کننده دارد.</td>
-                  <td>حداکثر آزادی فردی و گروهی؛ ایجاد محیط غیررسمی و خلاق؛ مناسب برای افراد با انگیزهٔ کسب موفقیت بالا (مانند دانشمندان در تحقیقات آزمایشگاهی)</td>
-                  <td>احتمال بی‌نظمی و کاهش بازدهی؛ سردرگمی ناشی از فقدان تصمیم‌گیری مشخص؛ برخی اعضا منافع خود را بر منافع گروه ترجیح می‌دهند</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-likert">
-          <h3>4️⃣ سیستم‌های چهارگانهٔ لیکرت</h3>
-          <p class="lead">رنسیس لیکرت (دانشگاه میشیگان) به مدت سی سال الگوها و سبک‌های رهبری را بررسی کرد و چهار سیستم مدیریت را معرفی کرد.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>سیستم</th><th>نام</th><th>ویژگی اصلی</th></tr></thead>
-              <tbody>
-                <tr><td>سیستم ۱</td><td>استبدادی – استثماری</td><td>مدیران خودرأی؛ بدون اعتماد به زیردستان؛ انگیزش با ارعاب و ندرتاً پاداش؛ تصمیم‌گیری کاملاً متمرکز؛ ارتباطات فقط از بالا به پایین؛ سازمان غیررسمی مخالف اهداف سازمان</td></tr>
-                <tr><td>سیستم ۲</td><td>استبدادی خیرخواهانه</td><td>اعتماد محدود مثل اعتماد ارباب به خدمتکار؛ انگیزش با پاداش و گاه تنبیه؛ استفادهٔ کم از نظرات زیردستان؛ تصمیمات جزئی در سطوح پایین اما با نظارت دائم</td></tr>
-                <tr><td>سیستم ۳</td><td>مشاوره‌ای</td><td>اعتماد قابل‌توجه اما ناکامل؛ استفاده از افکار و عقاید زیردستان؛ خط‌مشی‌های کلی در سطح بالا، تصمیمات تخصصی در سطوح پایین؛ ارتباطات دوطرفه</td></tr>
-                <tr><td>سیستم ۴</td><td>مشارکتی</td><td>اعتماد کامل در تمام زمینه‌ها؛ ارتباطات افقی، عمودی و مورب؛ مسئولیت جمعی در سراسر سازمان؛ سازمان رسمی و غیررسمی معمولاً یکی است؛ منطبق با تئوری Y مک‌گریگور</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box tip">
-            <div class="box-title">🎯 نکته</div>
-            <p>به اعتقاد لیکرت، سیستم ۴ (مشارکتی) شالودهٔ استواری برای افزایش بازدهی فراهم می‌آورد، زیرا در نهایت همهٔ کارها توسط انسان‌ها انجام می‌شود و دانش، تخیل، وابستگی و انرژی انسانی، بازدهی را تعیین می‌کند.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-grid">
-          <h3>⬛ شبکهٔ مدیریت — بلیک و موتان</h3>
-          <p class="lead">رابرت بلیک و جین موتان به این نتیجه رسیدند که «توجه به تولید» و «توجه به کارکنان» هر دو در مدیریت مهم‌اند و نظریهٔ خود را تحت عنوان «شبکهٔ مدیریت» با دو بُعد (محور افقی: توجه به تولید، محور عمودی: توجه به کارکنان) بیان کردند.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>سبک</th><th>مختصات</th><th>توضیح</th></tr></thead>
-              <tbody>
-                <tr><td>مدیریت بی‌خاصیت</td><td>۱ و ۱</td><td>حداقل توجه به تولید و حداقل توجه به کارکنان؛ حداقل تلاش برای حفظ عضویت در سازمان</td></tr>
-                <tr><td>مدیریت باشگاهی</td><td>۱ و ۹</td><td>حداقل توجه به تولید، حداکثر توجه به کارکنان؛ محیط کاری دلپذیر و دوستانه</td></tr>
-                <tr><td>مدیریت وظیفه‌مدار</td><td>۹ و ۱</td><td>حداکثر توجه به تولید، حداقل توجه به کارکنان؛ عناصر انسانی حداقل دخالت را دارند</td></tr>
-                <tr><td>مدیریت میانه‌رو</td><td>۵ و ۵</td><td>توازن بین الزامات کار و روحیهٔ افراد در سطح رضایت‌بخش؛ شبیه سبک استبدادی-خیرخواهانه</td></tr>
-                <tr><td>مدیریت گروهی</td><td>۹ و ۹</td><td>حداکثر توجه به تولید و حداکثر توجه به کارکنان؛ تیمی که نیازهای تولید و کارکنان را همسو می‌کند</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box note">
-            <div class="box-title">⚠️ محدودیت شبکهٔ مدیریت</div>
-            <p>این نظریه مشخص نمی‌کند چرا یک مدیر بیشتر به تولید یا به افراد توجه می‌کند؛ برای درک این موضوع باید عوامل دیگری مثل شخصیت رهبر و پیروان، توانایی سازمان برای آموزش مدیران و محیط سازمان را نیز در نظر گرفت.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-tannenbaum">
-          <h3>↔️ مدل پیوستگی رفتار رهبری — تاننباوم و اشمیت</h3>
-          <p class="lead">رابرت تاننباوم و وارن اشمیت طیف گسترده‌ای از سبک‌های رهبری را در قالب یک پیوستار ترسیم کردند: یک سر پیوستار رفتار آمرانه (رهبر وظیفه‌مدار و اِعمال قدرت) و سر دیگر رفتار دموکراتیک (رهبر گروه‌مدار با آزادی عمل بیشتر برای زیردستان).</p>
-          <ul class="plain">
-            <li><b>عوامل ذاتی مدیر:</b> نظام ارزش‌ها، اعتماد به زیردستان، تمایلات رهبری (سبک شخصی)، احساس امنیت.</li>
-            <li><b>عوامل مربوط به ویژگی‌های مرئوسان:</b> نیاز به آزادی عمل، علاقه به تحقق هدف‌ها، قدرت ابداع و خلاقیت، معلومات و تجربه، آمادگی برای مشارکت در تصمیم‌گیری.</li>
-            <li><b>عوامل مربوط به موقعیت:</b> نوع سازمان، اثربخشی گروه، نوع وظیفه، عامل زمان (تصمیمات فوری، مشارکت را دشوار می‌کند).</li>
-          </ul>
-        </div>
-
-        <div class="sec" id="s-lifecycle">
-          <h3>🔄 تئوری سیکل زندگی — هرسی و بلانچارد</h3>
-          <p class="lead">پال هرسی و کنت بلانچارد در «مدل مشروط رهبری»، عامل رشد روانی زیردستان را وارد کردند. رشدیافتگی ربطی به سن ندارد؛ رشد فرد یا گروه با توانایی قبول مسئولیت در هدایت رفتار خود مرتبط است و باید فقط در مورد وظیفهٔ مشخصی که انجام می‌شود سنجیده شود.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>سبک</th><th>ترکیب رفتار</th><th>وضعیت رشدیافتگی زیردستان</th></tr></thead>
-              <tbody>
-                <tr><td>S1 — گفتن (دستور دادن)</td><td>رابطه‌مدار ضعیف / وظیفه‌مدار قوی</td><td>M1: نمی‌توانند و مایل هم نیستند مسئولیت بپذیرند</td></tr>
-                <tr><td>S2 — قبولاندن</td><td>رابطه‌مدار قوی / وظیفه‌مدار قوی</td><td>M2: قادر نیستند اما مایل‌اند مسئولیت بپذیرند</td></tr>
-                <tr><td>S3 — اشتراک مساعی</td><td>رابطه‌مدار قوی / وظیفه‌مدار ضعیف</td><td>M3: قادرند لکن مایل نیستند مسئولیت بپذیرند</td></tr>
-                <tr><td>S4 — تفویض اختیار</td><td>رابطه‌مدار ضعیف / وظیفه‌مدار ضعیف</td><td>M4: هم قادرند و هم مایل‌اند مسئولیت بپذیرند</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="box tip">
-            <div class="box-title">💪 نقاط قوت</div>
-            <p>تشخیص توانایی و انگیزش زیردستان با توجه به میزان رشدیافتگی آن‌ها؛ تغییر در رفتار رهبر باید با تغییر در رشدیافتگی زیردستان متناسب باشد.</p>
-          </div>
-          <div class="box note">
-            <div class="box-title">⚠️ نقاط ضعف</div>
-            <p>فاقد روش منظمی برای اندازه‌گیری رشدیافتگی است؛ تقسیم سادهٔ سبک‌های رهبری بر مبنای تغییرات رشدیافتگی ضابطهٔ دقیقی ندارد؛ توجیه کافی برای تجویز سبک رهبری در حد میانهٔ رشدیافتگی (M1 و M2) وجود ندارد.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 6 ================= -->
-    <section class="chapter" id="ch6">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل ششم</span>
-        <h2><span class="chapter-numeral">۶</span> کنترل (Controlling)</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-control-def">
-          <h3>🎛️ تعریف و فرآیند کنترل</h3>
-          <div class="box def">
-            <div class="box-title">📌 تعریف</div>
-            <p>کنترل فرآیندی است که از طریق آن مدیران اطمینان حاصل می‌کنند عملکرد سازمان با فعالیت‌های برنامه‌ریزی‌شده تطبیق دارد. اِستراوینگ و اسمیت معتقدند مدیریت خوب مستلزم داشتن نظام کنترلی مؤثر است؛ حتی ترکیبی از اهداف خوب، برنامه‌ریزی‌شده، سازمان قوی، رهبری و اِعمال انگیزش، تنها زمانی به موفقیت کمک می‌کند که یک سیستم کنترل کافی وجود داشته باشد.</p>
-          </div>
-          <p class="lead">فرآیند کنترل شامل ۴ مرحله است:</p>
-          <ol class="num-list">
-            <li><b>استقرار استانداردها با توجه به هدف‌های از پیش تعیین‌شده:</b> استانداردها باید مشخص، دارای معنی و مورد قبول مسئولان مربوط باشند و قابل اجرا باشند.</li>
-            <li><b>اندازه‌گیری عملکرد:</b> فعالیتی مستمر برای جمع‌آوری اطلاعات مربوط به عملکرد واقعی.</li>
-            <li><b>مقایسهٔ عملکرد با استانداردها:</b> برای تعیین حد انحراف.</li>
-            <li><b>ارزیابی انحرافات و اقدامات اصلاحی:</b> بررسی علل و ریشه‌ها پیش از هر اصلاح.</li>
-          </ol>
-          <div class="box example">
-            <div class="box-title">🔧 تشبیه معروف</div>
-            <p>کونتز، اُدانل و ویاهریچ برنامه‌ریزی و کنترل را به دو تیغهٔ قیچی تشبیه می‌کنند: قیچی فقط با دو تیغهٔ برنده می‌تواند کار کند؛ برنامه‌ریزی بدون کنترل و کنترل بدون برنامه‌ریزی بی‌فایده است.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-standards">
-          <h3>📐 انواع استانداردهای کمّی</h3>
-          <ol class="num-list teal">
-            <li><b>استانداردهای زمان:</b> هدف بر مبنای زمان لازم برای انجام وظیفهٔ خاص تعیین می‌شود (مثل تعداد واحد تولید در ساعت).</li>
-            <li><b>استانداردهای هزینه:</b> هزینهٔ هر واحد فعالیت را نشان می‌دهند (مثل هزینهٔ مواد برای ساخت هر واحد کالا).</li>
-            <li><b>استانداردهای درآمد:</b> درآمد مالی حاصل از یک فعالیت خاص (مثل حجم فروش در ماه).</li>
-            <li><b>بهره‌وری:</b> بر اساس عملکرد گذشته، درجهٔ ماشینی‌شدن، مهارت‌ها و آموزش تعیین می‌شود.</li>
-            <li><b>سودآوری:</b> نسبت سود خالص به فروش با توجه به هزینهٔ هر واحد کالا و دامنهٔ عملیات.</li>
-            <li><b>بازدهٔ سرمایه‌گذاری:</b> نسبت سود خالص به مبالغ سرمایه‌گذاری‌شده؛ هدفی جامع که همهٔ جوانب مؤسسه را در بر می‌گیرد.</li>
-            <li><b>استانداردهای کمّی پرسنلی:</b> نرخ چرخش کادر، تعداد حوادث ناشی از کار، غیبت، حجم تولید و تعداد شکایات.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-measure">
-          <h3>📊 اندازه‌گیری و مقایسهٔ عملکرد</h3>
-          <p class="lead">اندازه‌گیری عملکرد باید بر حسب واحدی سنجیده شود که قبلاً به‌عنوان معیار تعیین شده است و در طول دورهٔ زمانی دارای ثبات و یکدستی باشد. عوامل مهمی که باید در ارزیابی عملکرد در نظر گرفت:</p>
-          <ul class="plain">
-            <li><b>اندازه‌گیری درون‌داد:</b> کفایت منابع برای نیل به هدف را می‌سنجد؛ شاخص ضعیفی برای قضاوت دربارهٔ نتایج است.</li>
-            <li><b>اندازه‌گیری برون‌داد:</b> نسبت خروجی به مقدار تولید موردنیاز؛ ماهیتاً نسبی است.</li>
-            <li><b>حد کفایت:</b> نسبت برون‌داد به مقدار تولید موردنیاز.</li>
-            <li><b>کارآیی:</b> نسبت بازده به منابع مصرف‌شده.</li>
-            <li><b>فرآیند تولید:</b> جریان تبدیل درون‌داد به برون‌داد؛ درک درست آن پیش‌بینی خروجی را تسهیل می‌کند.</li>
-          </ul>
-          <p>سپس عملکرد واقعی با استاندارد از پیش تعیین‌شده مقایسه و درجهٔ اهمیت اختلاف (انحراف) مشخص می‌شود. در انحرافات منفی (تجاوز از هزینه یا زمان تعیین‌شده، پایین‌تر بودن کیفیت یا کمیت) باید علل دقیقاً بررسی شود تا مشخص گردد هدف باید تغییر کند یا اقدام اصلاحی لازم است.</p>
-        </div>
-
-        <div class="sec" id="s-control-types">
-          <h3>🕓 انواع کنترل</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>نوع کنترل</th><th>توضیح</th></tr></thead>
-              <tbody>
-                <tr><td>کنترل قبل از انجام عملیات</td><td>پیشگیرانه است؛ به‌گونه‌ای طرح‌ریزی می‌شود که از وقوع انحرافات احتمالی جلوگیری کند.</td></tr>
-                <tr><td>کنترل در حین انجام عملیات</td><td>توانایی اقدام اصلاحی پیش از بروز انحراف؛ با شاخص‌های درون‌داد، موفقیت مراحل اولیه، علائم و نشانه‌ها، و رویدادهای غیرمنتظره سنجیده می‌شود.</td></tr>
-                <tr><td>کنترل با پرسش‌های آری/نه</td><td>پیش از اجازهٔ ادامهٔ هر مرحله، سؤال می‌شود که آیا استانداردها رعایت شده‌اند (مثل کنترل کیفیت در مراحل تولید، بازرسی ایمنی، تصویب قانونی قراردادها)؛ می‌تواند وقت‌گیر و مستعد سوءاستفاده باشد.</td></tr>
-                <tr><td>کنترل بعد از انجام عملیات</td><td>نتایج اقدامات انجام‌شده را ارزیابی می‌کند (کنترل بازخوردی)؛ مبنایی برای تشویق و پاداش و اصلاح بودجهٔ آینده فراهم می‌آورد.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sec" id="s-control-behavior">
-          <h3>🧠 مفهوم رفتاری کنترل</h3>
-          <p class="lead">کنترل مؤثر باید به انگیزش کارکنان کمک کند، اما ممکن است آثار منفی نیز بر عملکرد داشته باشد. نکات کلیدی رفتاری در کنترل:</p>
-          <ul class="plain">
-            <li>کنترل بر آزادی عمل کارکنان اثر می‌گذارد؛ کنترل شدید ممکن است موجب سوءاستفاده از قدرت و تعارض شود.</li>
-            <li>مفاهیم قدرت و پرستیژ در ماهیت کنترل نهفته است.</li>
-            <li>کنترل مبتنی بر قضاوت شخصی ممکن است به برخورد گروهی منجر شود.</li>
-            <li>کنترل‌های مفرط می‌تواند قابلیت انعطاف و خلاقیت را محدود کند و روحیه را تخریب کند.</li>
-            <li>کنترل ممکن است زمینه‌ساز ایجاد اطلاعات صوری شود (مثلاً بودجهٔ متورم پیشنهادی برای اجتناب از کاهش‌های همیشگی).</li>
-          </ul>
-          <h4>رهنمودهای رفتاری برای کنترل مؤثر</h4>
-          <ol class="num-list">
-            <li>تعیین استانداردهای با معنی، قابل قبول و قابل حصول.</li>
-            <li>برقراری ارتباطات دوجانبه، به‌موقع، دقیق و مؤثر.</li>
-            <li>اعطای پاداش برای تحقق استانداردها.</li>
-            <li>بهترین وسیله برای کنترل مؤثر، بهبود همکاری داوطلبانه، اشتراک مساعی و خودکنترلی کارکنان است.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-effective-control">
-          <h3>✅ ویژگی‌های لازم برای کنترل مؤثر</h3>
-          <ol class="num-list gold">
-            <li>کنترل باید اطلاعات قابل فهم و مفید فراهم آورد؛ ساده، روشن و خالی از ابهام باشد.</li>
-            <li>انحرافات را به‌سرعت گزارش کند تا از آثار سوء آن‌ها جلوگیری شود.</li>
-            <li>باید افراد ذی‌ربط بر فعالیت‌های رشتهٔ خودشان نظارت داشته باشند و کل سیستم کنترل متوازن باشد.</li>
-            <li>تأکید کنترل باید بر نقاط استراتژیک متمرکز شود (اصل استثنا).</li>
-            <li>در کنترل باید به نتیجه توجه شود؛ هدف نهایی، رسیدن به هدف‌های سازمان است.</li>
-            <li>از نظر اقتصادی، ارزش کنترل باید بیشتر از هزینهٔ آن باشد.</li>
-            <li>باید قابلیت انعطاف داشته باشد و بتواند خود را با تغییرات محیط تطبیق دهد.</li>
-            <li>نباید فقط انحرافات را مشخص کند، بلکه باید به اقدام اصلاحی هم منجر شود.</li>
-            <li>باید ساده و در عین حال دستکاری‌ناپذیر باشد.</li>
-            <li>باید مورد قبول اعضای سازمان باشد؛ کنترل‌های شدید موجب مقاومت می‌شود.</li>
-            <li>باید با همکاری متخصصان رشته‌های مختلف (حسابداری، تجزیه‌وتحلیل سازمانی، برنامه‌ریزی استراتژیک، سیستم‌های اطلاعاتی) طراحی شود.</li>
-            <li>رعایت اصل استثنا: فقط انحرافات مهم باید به نظر مدیریت عالی برسد.</li>
-          </ol>
-          <div class="box tip">
-            <div class="box-title">🔑 شرایط لازم برای برقراری کنترل مؤثر</div>
-            <p>الف) حمایت مدیران سطوح بالای سازمان؛ ب) اشتراک مساعی تمام مدیران؛ ج) قبول و درک فرآیند کنترل توسط تمام کارکنان؛ د) اطلاعات و بازخور به‌موقع و دقیق دربارهٔ عملکرد واقعی؛ ه) ایجاد ارتباطات مناسب.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CHAPTER 7 ================= -->
-    <section class="chapter" id="ch7">
-      <div class="chapter-head">
-        <span class="chapter-tag">فصل هفتم</span>
-        <h2><span class="chapter-numeral">۷</span> مدیریت کیفیت جامع (TQM)</h2>
-      </div>
-      <div class="chapter-body">
-
-        <div class="sec" id="s-tqm-history">
-          <h3>🏥 تاریخچهٔ کیفیت در بهداشت</h3>
-          <p class="lead">اصلاحات فلورانس نایتینگل برای بهبود خدمات بهداشتی در قرن نوزدهم شامل نظافت، بهسازی، بهبود کیفی تغذیه و ایجاد نظم و انضباط و سازماندهی بیمارستان بود که موجب اصلاح عملکرد و کاهش مرگ‌ومیر شد. کالج جراحان آمریکا در سال ۱۹۱۷ مجموعه‌ای از استانداردهای ملی را تدوین کرد که تا سال ۱۹۵۱ به «کمیسیون ارزیابی اعتبار سازمان‌های بهداشتی» ارتقا یافت.</p>
-          <div class="box def">
-            <div class="box-title">📌 مدل دونابدیان (۱۹۶۶)</div>
-            <p>آوریدس دونابدیان مدل <b>ساختار – فرآیند – بازده</b> را برای سنجش کیفیت خدمات بهداشتی ارائه کرد:</p>
-            <ul>
-              <li><b>معیارهای ساخت:</b> اقدام و منابعی که سیستم در تولید خدمات از آن‌ها استفاده می‌کند (نیروی متخصص، تسهیلات، تجهیزات، منابع).</li>
-              <li><b>معیارهای فرآیندی:</b> اقدامات و عملیاتی که برای بازدهٔ مناسب و منطبق با استاندارد انجام می‌شود (تشخیص، درمان، رهبری و مدیریت).</li>
-              <li><b>معیارهای بازده:</b> نتیجهٔ مطلوب و موردانتظار که بر اساس سطح پاسخ‌های درمانی، دانش و رضایت مشتری سنجیده می‌شود.</li>
-            </ul>
-          </div>
-          <p>مدیریت کیفیت جامع (دورهٔ سوم کیفیت در بهداشت) نتیجهٔ ادغام فلسفه و اقدامات کیفی صنایع تولیدی با میراث تاریخی کیفیت بخش بهداشت است.</p>
-        </div>
-
-        <div class="sec" id="s-deming">
-          <h3>📋 دیدگاه دمینگ — ۱۴ اصل</h3>
-          <p class="lead">پس از جنگ جهانی دوم، پژوهش‌های ادواردز دمینگ و جوران دربارهٔ بهبود کیفیت صنعتی، توجه رهبران صنایع ژاپن را در سال ۱۹۵۱ به خود جلب کرد. دمینگ ۱۴ اصل برای تحقق کیفیت جامع ارائه داد:</p>
-          <ol class="num-list">
-            <li>ایجاد پایداری و ثبات در هدف به‌منظور بهبود کالا و خدمت.</li>
-            <li>اقتباس فلسفهٔ جدید تحول در سبک مدیریت؛ ایفای نقش رهبری در جهت حرکت به‌سوی فرهنگ کیفیت.</li>
-            <li>کنار گذاشتن وابستگی به بازرسی جمعی برای رسیدن به کیفیت.</li>
-            <li>پرهیز از پاداش‌دهی صرفاً بر مبنای قیمت پایه؛ به حداقل رساندن هزینهٔ کل و حفظ رابطهٔ اعتماد و وفاداری با عرضه‌کننده.</li>
-            <li>پیوسته نظام تولید و خدمات را اصلاح کردن، بهره‌وری و کیفیت را بهبود بخشیدن و هزینه را کاهش دادن.</li>
-            <li>نهادینه‌کردن روش‌های مدرن آموزش ضمن کار.</li>
-            <li>نهادینه‌کردن شیوهٔ مدرن نظارت و سرپرستی؛ اِعمال مدیریت مشارکتی.</li>
-            <li>دور کردن ترس و وحشت از سازمان تا هر فردی به‌طور مؤثر کار کند.</li>
-            <li>شکستن و از میان برداشتن موانع بین واحدها.</li>
-            <li>حذف شعارها و توصیه‌های صرف برای تولید عاری از نقص (که ریشه در نظام دارد نه اراده).</li>
-            <li>پرهیز از ایجاد استانداردهای کمّی و عددی صرف؛ نهادینه‌کردن رهبری به‌جای مدیریت بر مبنای هدف.</li>
-            <li>از میان بردن موانع غرور و بالندگی کار.</li>
-            <li>نهادینه‌کردن برنامهٔ آموزش و کارآموزی.</li>
-            <li>ایجاد ساختاری که به همه امکان فعالیت برای تحقق کیفیت بدهد.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-juran">
-          <h3>🎯 دیدگاه جوران</h3>
-          <p class="lead">دکتر جوزف جوران به دلیل توصیه‌هایش به ژاپنی‌ها در دههٔ ۵۰ شهرت یافت. او معتقد است هیچ راه میان‌بری برای کیفیت وجود ندارد و برای رسیدن به آن باید برنامه‌ریزی کرد؛ بیش از ۸۰٪ مشکلات کیفیت جامع ناشی از مدیریت ضعیف است، پس آموزش بلندمدت برای بهبود کیفیت باید از بالا (مدیران ارشد) شروع شود.</p>
-          <h4>توصیه‌های ده‌گانهٔ جوران</h4>
-          <ol class="num-list teal">
-            <li>ایجاد آگاهی نسبت به ضرورت بهبود، و فراهم‌کردن فرصت برای بهبود.</li>
-            <li>مشخص‌کردن اهداف بهبود.</li>
-            <li>سازماندهی برای دستیابی به اهداف: مشکلات را مشخص، طرح‌ها را انتخاب و گروه‌ها را معین کنید.</li>
-            <li>فراهم‌کردن امکان آموزش.</li>
-            <li>اجرای طرح‌های حل مسائل.</li>
-            <li>گزارش پیشرفت کار.</li>
-            <li>قدردانی از مجریان.</li>
-            <li>اطلاع‌رسانی نتایج به همه.</li>
-            <li>نگهداری کارنامهٔ نتایج.</li>
-            <li>حفظ اشتیاق حاصل با قراردادن برنامهٔ بهبود سالانه به‌عنوان بخشی از نظام و فرآیند کاری عادی شرکت.</li>
-          </ol>
-        </div>
-
-        <div class="sec" id="s-crosby">
-          <h3>🛡️ دیدگاه کرازبی — ۱۴ توصیه</h3>
-          <p class="lead">فیلیپ کرازبی مستقیماً مدیران ارشد را مخاطب قرار می‌دهد. از دید او کیفیت یعنی همسان‌سازی با نیاز — هر محصولی که با مشخصه‌های طراحی‌اش همساز باشد باکیفیت است. او کیفیت را در یک کلمه خلاصه می‌کند: <b>پیشگیری</b> (به‌جای بازرسی، آزمون و بازبینی). سه جزء لازم برای پیشگیری: <b>اراده، اجرا، آموزش.</b></p>
-          <ol class="num-list">
-            <li>تعهد مدیریت ارشد به بهبود کیفیت.</li>
-            <li>تشکیل گروه بهبود کیفیت با مشارکت رهبران همهٔ بخش‌ها.</li>
-            <li>تعیین معیار کیفیت متناسب با هر فعالیت.</li>
-            <li>ارزیابی هزینهٔ کیفیت و تشریح کاربردهای آن به‌عنوان ابزار مدیریتی.</li>
-            <li>افزایش آگاهی کیفیت در میان کارکنان.</li>
-            <li>به‌کارگیری اقداماتی برای اصلاح مشکلات شناسایی‌شده در گام‌های قبلی.</li>
-            <li>ایجاد فرآیند پایش پیشرفت برای بهبود.</li>
-            <li>آموزش سرپرستان در تمامی سطوح برای اجرای برنامهٔ بهبود کیفیت.</li>
-            <li>برگزاری «روز خرابی صفر» برای تحقق تعهد مدیریت.</li>
-            <li>هدف‌گذاری: افراد اهداف بهبود قابل‌اندازه‌گیری برای خود و گروه تعیین کنند.</li>
-            <li>تشویق کارکنان به گزارش موانع و مشکلات به مدیریت.</li>
-            <li>قدردانی از افرادی که در برنامهٔ کیفیت مشارکت کرده‌اند.</li>
-            <li>تشکیل شورای کیفیت با حضور متخصصان و مسئولان گروه‌های بهبود کیفیت.</li>
-            <li>تکرار مراحل برای تأکید بر پایان‌ناپذیری فرآیند بهبود کیفیت.</li>
-          </ol>
-          <div class="box tip">
-            <div class="box-title">🎯 نکته</div>
-            <p>TQM بیشتر دربارهٔ نهادینه‌کردن کیفیت است تا بازرسی نقص و اشتباه؛ کیفیت باید جزء جدایی‌ناپذیر هر فرآیندی از طراحی محصول تا ارائهٔ خدمات باشد.</p>
-          </div>
-        </div>
-
-        <div class="sec" id="s-tqm-principles">
-          <h3>🧩 اصول هفت‌گانهٔ مدیریت کیفیت جامع</h3>
-
-          <h4>۱. پشتیبانی مدیریت ارشد</h4>
-          <p>مدیریت اجرایی — به‌ویژه مدیران ارشد — باید به اصول TQM و اجرای آن متعهد باشند؛ بدون این تعهد، هیچ تغییری امکان‌پذیر نیست. این اصل شامل تدوین <b>خط‌مشی کیفیت</b> (بیانیه‌ای روشن دربارهٔ جهت و اهداف کیفیت هر واحد) و ایجاد <b>ساختار مدیریت کیفیت</b> است که شامل: کمیتهٔ بهره‌وری و کیفیت (برنامه‌ریزی، تعیین راهبرد و پایش تلاش‌های بهبود)، هماهنگ‌کنندهٔ کیفیت (پایش پیشرفت، کمک به حل مسئله، آموزش) و گروه‌های کاری (حل مسائل تخصصی موقت) می‌شود.</p>
-
-          <h4>۲. برنامه‌ریزی راهبردی مدیریت</h4>
-          <p>فرآیندی که شامل ۵ مرحله است: تحلیل محیط خارجی، تحلیل محیط داخلی، تدوین بیانیهٔ سازمانی (رسالت)، تدوین اهداف کیفیت، و شناسایی فعالیت‌های بهبوددهنده با برنامهٔ اجرایی تفصیلی (هدف، محل، زمان‌بندی، پرسنل و روش).</p>
-
-          <h4>۳. مشتری‌مداری</h4>
-          <p>کیفیت به‌وسیلهٔ مشتری مشخص می‌شود؛ بازدهٔ کیفیت، چیزی است که مشتری را راضی می‌کند. رضایت مشتری حاصل عوامل مثبت و منفی‌ای است که او تجربه می‌کند؛ هرچه عوامل رضایت‌بخش بیشتر باشد، سطح رضایت مشتری بالاتر می‌رود.</p>
-
-          <h4>۴. آموزش و قدردانی</h4>
-          <p>آموزش دربارهٔ کیفیت، پیش‌شرط اساسی TQM است؛ کارکنان آگاه و مطلع خطای کمتری می‌کنند. <b>قدردانی</b> اثر مثبت دوگانه دارد: کارکنان از توجه سازمان خوشحال می‌شوند و به تلاش بیشتر تشویق می‌گردند، و رفتار مطلوب سازمانی تثبیت می‌شود. اشکال قدردانی شامل نامهٔ تقدیر، هدیه، فرصت آموزشی، مرخصی تشویقی، انتخاب کارمند نمونه و مانند آن است.</p>
-
-          <h4>۵. گروه کاری</h4>
-          <p>تشکیل گروه‌های کاری عنصر کلیدی موفقیت TQM است؛ گروه، مجموعه‌ای از افراد با دانش، مهارت و تجربهٔ متفاوت و مکمل است که برای حل مسئله‌ای خاص گرد هم می‌آیند. گروه کاری سه جنبهٔ کلیدی بهبود کیفیت را تقویت می‌کند: تسهیل تبادل آزاد ایده‌ها و اطلاعات، افزایش اعتماد متقابل، و بهبود ارتباطات در سازمان.</p>
-
-          <h4>۶. سنجش عملکرد</h4>
-          <p>فرآیند بهبود باید با یک سیستم مناسب سنجش عملکرد پشتیبانی شود که دربارهٔ پیشرفت و موفقیت تلاش‌ها بازخورد فراهم می‌کند، شامل برنامه‌ریزی فعالیت‌های کیفیتی، شناسایی بخش‌های دارای مشکل، سنجش تطابق فرآیند با استانداردها و ارزیابی عملکرد یک فرآیند کاری خاص.</p>
-
-          <h4>۷. مشارکت و همکاری</h4>
-          <p>بهترین افرادی که مشکلات یک فعالیت را درک می‌کنند، همان کسانی‌اند که آن فعالیت را انجام می‌دهند؛ پس بهترین راه‌حل را نیز آن‌ها می‌توانند ارائه دهند. مدیریت باید زمینهٔ نظرخواهی از کارکنان را فراهم کند؛ مشارکت هم به بهبود کیفیت از طریق نظر متخصصان می‌انجامد و هم اثر روان‌شناختی مثبتی بر احساس تعلق کارکنان به موفقیت سازمان دارد.</p>
-
-          <div class="divider-orn">◆ ◆ ◆</div>
-          <div class="box tip">
-            <div class="box-title">🏁 جمع‌بندی نهایی TQM</div>
-            <p>TQM نوعی نظام مدیریتی جزء‌لاینفک راهبرد سازمان است که هدفش بهبود مستمر و دائم کیفیت کالا و خدمات برای رسیدن به سطوح بالای رضایت مشتری و ایجاد وفاداری در آنان است. کیفیت در مراقبت بهداشتی، مجموعه مشخصات و ویژگی‌هایی است که کالا و خدمت بهداشتی دارا است و پاسخ به نیازهای مورد توافق مشتری را با کمترین هزینه و بیشترین رضایت حرفه‌ای فراهم می‌کند.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <footer>
-      جزوهٔ فشردهٔ اصول مدیریت — تهیه‌شده برای مرور شب امتحان · موفق باشید 🌟
-    </footer>
-
-  </main>
-</div>
-
-<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
-
-<script>
-  const backTop = document.getElementById('backTop');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 500) backTop.classList.add('show');
-    else backTop.classList.remove('show');
-  });
-  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
-</script>
-
+    <div class="card">
+      <h4 class="sub3">پروتئین‌های غشایی</h4>
+      <ul>
+        <li><b class="term">درونی/سرتاسری (Integral)</b>: کانال، حامل، گیرنده، آنزیم</li>
+        <li><b class="term">بیرونی/محیطی (Peripheral)</b>: نقش آنزیمی/کنترلی سیتوپلاسمی</li>
+        <li>عملکردی: ساختمانی، کانال نشتی، کانال دریچه‌دار، حامل، گیرنده، آنزیم</li>
+      </ul>
+    </div>
+  </div>
+  <p><b class="term">گلیکوکالیس</b>: پوشش کربوهیدراتی سطح خارجی غشا (۹۰٪ گلیکوپروتئین، ۱۰٪ گلیکولیپید) — بار منفی، اتصال سلولی، گیرندگی، ایمنی.</p>
+
+  <h3 class="sec">انتقال مواد از غشا</h3>
+  <div class="box formula">
+    <div class="box-title">📐 قانون انتشار فیک</div>
+    <div class="formula-big">Rate ∝ (D · A · ΔC) / T</div>
+    <p style="margin:0">D: ضریب انتشار (دما، حلالیت چربی، وزن مولکولی) &middot; A: سطح (مستقیم) &middot; ΔC: اختلاف غلظت (مستقیم) &middot; T: ضخامت غشا (<b>معکوس</b>)</p>
+  </div>
+
+  <table>
+    <caption>مقایسهٔ سه روش اصلی عبور از غشا</caption>
+    <thead><tr><th>روش</th><th>نیاز به ATP</th><th>جهت</th><th>ویژگی کلیدی</th></tr></thead>
+    <tbody>
+      <tr><td>انتشار ساده</td><td>خیر</td><td>در جهت شیب غلظت</td><td>O₂/CO₂ از فسفولیپید؛ آب از کانال اختصاصی</td></tr>
+      <tr><td>انتشار تسهیل‌شده</td><td>خیر</td><td>در جهت شیب غلظت</td><td>نیاز به حامل؛ <b>اشباع‌پذیر (Vmax)</b> — مثل گلوکز</td></tr>
+      <tr><td>انتقال فعال اولیه</td><td>مستقیم (ATP-آزی)</td><td>خلاف شیب</td><td>پمپ Na⁺/K⁺‑ATPase</td></tr>
+      <tr><td>انتقال فعال ثانویه</td><td>غیرمستقیم (شیب Na⁺)</td><td>خلاف شیب</td><td>کوترانسپورت / ضدانتقال</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box gold">
+    <div class="box-title">⭐ پمپ سدیم-پتاسیم (Na⁺/K⁺-ATPase)</div>
+    <p>هر ۱ ATP → <b>۳ Na⁺ خارج</b> + <b>۲ K⁺ داخل</b>. زیرواحد α (کاتالیتیک، اتصال Na/K/ATP) و β. <b>الکتروژنیک</b> است و در حفظ حجم سلول حیاتی.</p>
+  </div>
+
+  <ul>
+    <li><b class="term">کوترانسپورت (Symport)</b>: هم‌جهت — مثل Na-گلوکز، Na-اسیدآمینه (کلیه/روده)</li>
+    <li><b class="term">ضدانتقال (Antiport)</b>: خلاف‌جهت — مثل Na-Ca، Na-H</li>
+    <li><b class="term">اندوسیتوز</b>: پینوسیتوز (مایعات) &middot; فاگوسیتوز (ذرات جامد) &middot; اندوسیتوز با واسطهٔ کلاترین (حفرات پوشش‌دار)</li>
+    <li><b class="term">اگزوسیتوز</b>: ترشح میانجی عصبی، انسولین</li>
+  </ul>
+
+  <h3 class="sec">پتانسیل استراحت و پتانسیل عمل</h3>
+  <ul>
+    <li>پتانسیل استراحت نورون قطور: <b class="term">۹۰-mV</b> — عمدتاً ناشی از خروج K⁺ از کانال نشتی (نفوذپذیری K حدود ۱۰۰ برابر Na)</li>
+  </ul>
+  <table>
+    <caption>مراحل پتانسیل عمل عصبی</caption>
+    <thead><tr><th>مرحله</th><th>رویداد یونی</th></tr></thead>
+    <tbody>
+      <tr><td>دپلاریزاسیون</td><td>باز شدن دریچهٔ فعال‌سازی (m) Na⁺ → ورود سیل‌آسای Na⁺ → اورشوت (تا ۳۵+ mV)</td></tr>
+      <tr><td>رپلاریزاسیون</td><td>بسته‌شدن دریچهٔ غیرفعال‌سازی (h) Na⁺ + باز شدن آهستهٔ کانال K⁺ → خروج K⁺</td></tr>
+      <tr><td>هیپرپلاریزاسیون متعاقب</td><td>بسته‌شدن آهستهٔ کانال K⁺ → ولتاژ منفی‌تر از استراحت</td></tr>
+    </tbody>
+  </table>
+  <div class="box clinical">
+    <div class="box-title">⏱ دوره‌های تحریک‌ناپذیری</div>
+    <p><b>مطلق</b>: از آستانه تا اواسط رپلاریزاسیون — هیچ محرکی پاسخ نمی‌دهد (کانال Na کاملاً غیرفعال).<br><b>نسبی</b>: بعد از مطلق — فقط محرک بسیار قوی پاسخ می‌دهد.</p>
+  </div>
+
+  <h3 class="sec">نکات بالینی و فارماکولوژی سلولی</h3>
+  <table>
+    <thead><tr><th>بیماری/دارو</th><th>مکانیسم</th></tr></thead>
+    <tbody>
+      <tr><td>میاستنی گراو</td><td>آنتی‌بادی علیه گیرندهٔ نیکوتینی ACh → ضعف و خستگی. درمان: <b>نئوستیگمین</b> (مهار AChE)</td></tr>
+      <tr><td>بوتاکس (بوتولینوم)</td><td>مهار اگزوسیتوز وزیکول ACh → فلج شل</td></tr>
+      <tr><td>سندرم ایتون-لامبرت</td><td>حمله به کانال کلسیمی پیش‌سیناپسی</td></tr>
+      <tr><td>هیپرترمی بدخیم</td><td>جهش کانال رایانودین SR → کلسیم بی‌رویه با بیهوشی استنشاقی</td></tr>
+      <tr><td>TTX / STX / لیدوکائین</td><td>بلوک کانال Na⁺ ولتاژی از خارج</td></tr>
+      <tr><td>TEA</td><td>بلوک کانال K⁺ ولتاژی از داخل</td></tr>
+      <tr><td>مسدودکنندهٔ کانال کلسیم (CCB)</td><td>شل‌کنندهٔ عضلهٔ صاف عروق → کاهش فشار خون</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quiz">
+    <p>❓ کدام یون بیشترین غلظت را در ICF دارد؟ <span class="ans">پتاسیم (K⁺)</span></p>
+    <p>❓ ویژگی اختصاصی انتشار تسهیل‌شده نسبت به ساده؟ <span class="ans">اشباع‌پذیری به‌علت محدودیت حامل‌ها</span></p>
+  </div>
+</section>
+<section class="chapter" data-c="mus" id="mus">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۲</span>
+    <h2>فیزیولوژی عضله</h2>
+    <span class="sub">عضلهٔ اسکلتی &middot; عضلهٔ صاف</span>
+  </div>
+
+  <h3 class="sec">مکانیسم انقباض عضلهٔ اسکلتی</h3>
+  <ul>
+    <li>غشای فیبر = <b class="term">سارکولم</b>؛ سیتوپلاسم = <b class="term">سارکوپلاسم</b>.</li>
+    <li><b class="term">لولهٔ عرضی (T-Tubule)</b>: فرورفتگی سارکولم که دپلاریزاسیون را به مخازن کلسیمی شبکهٔ سارکوپلاسمیک (تریاد) می‌رساند.</li>
+  </ul>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">فیلامان ضخیم (میوزین)</h4>
+      <p>۲ زنجیرهٔ سنگین + ۴ زنجیرهٔ سبک؛ سر میوزین <b>ATP-آز</b> است و جایگاه اتصال اکتین دارد.</p>
+    </div>
+    <div class="card">
+      <h4 class="sub3">فیلامان نازک (اکتین)</h4>
+      <p><b>F-اکتین</b> (مارپیچ G-اکتین) + <b>تروپومیوزین</b> (پوشانندهٔ جایگاه فعال در استراحت) + <b>تروپونین</b> (I: اکتین، T: تروپومیوزین، <b>C: اتصال ۴ یون Ca²⁺</b>)</p>
+    </div>
+  </div>
+
+  <h4 class="sub3">چرخهٔ پل عرضی (Cross-Bridge Cycle)</h4>
+  <ol>
+    <li>ACh در شکاف سیناپسی → باز شدن کانال Na دریچه‌دار لیگاندی → دپلاریزاسیون → گیرندهٔ DHP → کانال رایانودینی → آزاد شدن Ca²⁺ از SR</li>
+    <li>Ca²⁺ + تروپونین C → کنار رفتن تروپومیوزین</li>
+    <li>هیدرولیز ATP توسط سر میوزین (حالت Cocked)</li>
+    <li>اتصال سر میوزین به اکتین → <b class="term">ضربهٔ نیرو (Power Stroke)</b> با آزاد شدن Pi و ADP</li>
+    <li>اتصال ATP جدید → جدا شدن میوزین از اکتین</li>
+  </ol>
+
+  <div class="box clinical">
+    <div class="box-title">💀 جمود نعشی (Rigor Mortis)</div>
+    <p>قطع تولید ATP → پمپ کلسیم از کار می‌افتد، کلسیم بالا می‌رود ولی ATP جدید برای جدا شدن پل عرضی نیست → انقباض قفل‌شده. شروع ۳-۴ ساعت پس از مرگ، تکمیل تا ۱۲ ساعت؛ رفع با تجزیهٔ لیزوزومی (۴۸-۶۰ ساعت).</p>
+  </div>
+
+  <h3 class="sec">عضلهٔ صاف — تفاوت‌های کلیدی با اسکلتی</h3>
+  <table>
+    <thead><tr><th>ویژگی</th><th>عضلهٔ اسکلتی</th><th>عضلهٔ صاف</th></tr></thead>
+    <tbody>
+      <tr><td>آرایش</td><td>مخطط، نوار Z</td><td>فاقد آرایش مخطط</td></tr>
+      <tr><td>T-Tubule</td><td>دارد</td><td>ندارد (کاوئولا)</td></tr>
+      <tr><td>تروپونین</td><td>دارد</td><td>ندارد</td></tr>
+      <tr><td>کنترل</td><td>ارادی</td><td>غیرارادی (ANS)</td></tr>
+      <tr><td>حسگر کلسیم</td><td>تروپونین C</td><td>کالمودولین</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">تک‌واحدی (Unitary)</h4>
+      <p>لولهٔ گوارش، رحم، اکثر رگ‌ها؛ <b>اتصالات شکافی</b> → سن‌سیسیوم؛ انقباض خودبه‌خودی به کشش/هورمون</p>
+    </div>
+    <div class="card">
+      <h4 class="sub3">چندواحدی (Multi-unit)</h4>
+      <p>مستقل، بدون Gap Junction؛ کاملاً وابسته به عصب — عضلهٔ مژگانی، عنبیه، پیلورکتور، مجاری هوایی بزرگ</p>
+    </div>
+  </div>
+
+  <h4 class="sub3">مسیر بیوشیمیایی انقباض عضلهٔ صاف</h4>
+  <ol>
+    <li>ورود Ca²⁺ (عمدتاً خارج‌سلولی)</li>
+    <li>اتصال به <b class="term">کالمودولین</b> (جایگزین تروپونین C)</li>
+    <li>فعال‌سازی <b class="term">MLCK (کیناز زنجیرهٔ سبک میوزین)</b></li>
+    <li>فسفریلاسیون سر میوزین با مصرف ATP → اتصال به اکتین</li>
+  </ol>
+  <div class="box gold">
+    <div class="box-title">⭐ مکانیسم قفل (Latch)</div>
+    <p>عضلهٔ صاف با چرخهٔ پل عرضی بسیار کند و مصرف انرژی ناچیز، تون عضلانی را طولانی‌مدت حفظ می‌کند. شل‌شدن: کاهش Ca سیتوزولی + <b>فسفاتاز زنجیرهٔ سبک میوزین</b>.</p>
+  </div>
+</section>
+<section class="chapter" data-c="hrt" id="hrt">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۳</span>
+    <h2>فیزیولوژی قلب</h2>
+    <span class="sub">آناتومی &middot; سیستم هدایتی &middot; سیکل قلبی &middot; ECG</span>
+  </div>
+
+  <h3 class="sec">آناتومی و لایه‌های جدار</h3>
+  <ul>
+    <li>وزن ≈ ۲۵۰ گرم؛ ۲/۳ در نیمهٔ چپ خط جناغی، ۱/۳ راست. نوک (Apex) در فضای بین‌دنده‌ای ۵ چپ روی خط میدکلاویکولار.</li>
+    <li><b class="term">عضلات پاپیلری</b> + <b class="term">طناب‌های وتری (Chorda Tendineae)</b>: مانع برگشت دریچهٔ AV به دهلیز حین سیستول.</li>
+  </ul>
+  <table>
+    <caption>لایه‌های جدار قلب (خارج→داخل)</caption>
+    <thead><tr><th>لایه</th><th>ویژگی</th></tr></thead>
+    <tbody>
+      <tr><td>پریکارد</td><td>فیبروز (خارجی) + سروز (جداری/احشایی=اپی‌کارد) — مایع پریکارد بینابین</td></tr>
+      <tr><td>میوکارد</td><td>ضخیم‌ترین لایه؛ بطن چپ ضخیم‌تر (فشار بالا)</td></tr>
+      <tr><td>اندوکارد</td><td>اندوتلیوم سنگفرشی ساده — لغزندگی داخلی</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">بافت‌شناسی و سن‌سیسیوم</h3>
+  <ul>
+    <li>۹۹٪ سلول انقباضی + ۱٪ سلول‌های <b class="term">پیس‌میکر</b> (فاقد سارکومر منظم).</li>
+    <li><b class="term">دیسک‌های اینترکاله</b> حاوی <b class="term">Gap Junction</b> → عملکرد سن‌سیسیومی؛ دو سن‌سیسیوم مستقل: دهلیزی و بطنی، جداشده با <b class="term">حلقهٔ فیبری (Annulus Fibrosis)</b>.</li>
+  </ul>
+  <table>
+    <caption>عضلهٔ قلبی در مقابل اسکلتی</caption>
+    <thead><tr><th>ویژگی</th><th>قلبی</th><th>اسکلتی</th></tr></thead>
+    <tbody>
+      <tr><td>فیبرها</td><td>منشعب، اینترکاله</td><td>موازی، طویل</td></tr>
+      <tr><td>هسته</td><td>تک‌هسته‌ای مرکزی</td><td>چندهسته‌ای محیطی</td></tr>
+      <tr><td>T-Tubule</td><td>در خط Z، ۱ عدد/سارکومر، قطور</td><td>اتصال A-I، ۲ عدد/سارکومر</td></tr>
+      <tr><td>SR</td><td>کوچک، کم‌تکامل</td><td>وسیع (تریادهای کامل)</td></tr>
+      <tr><td>وابستگی به Ca خارج‌سلولی</td><td>شدید</td><td>ناچیز</td></tr>
+      <tr><td>انرژی</td><td>اسیدهای چرب (میتوکندری فراوان)</td><td>گلوکز/گلیکوژن</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">پتانسیل عمل میوکارد بطنی (۵ فاز) و سلول‌های ضربان‌ساز</h3>
+  <table>
+    <thead><tr><th>فاز</th><th>رویداد</th></tr></thead>
+    <tbody>
+      <tr><td>۰ — دپلاریزاسیون</td><td>باز شدن کانال سریع Na⁺ → تا +۲۰mV</td></tr>
+      <tr><td>۱ — رپلاریزاسیون اولیه</td><td>غیرفعال‌شدن Na⁺ + خروج گذرای K⁺</td></tr>
+      <tr><td>۲ — کفه (Plateau) ≈۳۰۰ms</td><td>ورود Ca²⁺ از کانال آهستهٔ L-Type ≈ خروج K⁺</td></tr>
+      <tr><td>۳ — رپلاریزاسیون سریع</td><td>بسته‌شدن کانال Ca + خروج شدید K⁺ → بازگشت به ۹۰-mV</td></tr>
+      <tr><td>۴ — استراحت</td><td>پمپ Na-K برقراری مجدد گرادیان</td></tr>
+    </tbody>
+  </table>
+  <div class="box gold">
+    <div class="box-title">⭐ پتانسیل خودبه‌خودی گره SA</div>
+    <p>پتانسیل پایه ≈ ۵۵-mV (بدون ثبات)؛ نشت آهستهٔ Na⁺ = <b>شیب پیش از پتانسیل عمل</b> تا آستانهٔ ۴۰-mV → کانال آهستهٔ Ca-Na. کانال سریع Na همیشه غیرفعال است.</p>
+    <p><b>سمپاتیک (نوراپی‌نفرین)</b>: شیب‌تندتر → HR↑ &nbsp; | &nbsp; <b>پاراسمپاتیک (ACh)</b>: هیپرپلاریزاسیون تا ۶۵-mV → HR↓</p>
+  </div>
+
+  <h3 class="sec">سیستم تحریکی-هدایتی</h3>
+  <ol>
+    <li><b class="term">گره SA</b> (دهلیز راست بالا) — ۷۰-۸۰ ضربان/دقیقه، پیس‌میکر اصلی</li>
+    <li>مسیرهای بین‌گره‌ای دهلیزی</li>
+    <li><b class="term">گره AV</b> — <b>تأخیر ۰.۱۳ ثانیه‌ای</b> (فرصت تخلیهٔ کامل دهلیزی به بطن)</li>
+    <li>دستهٔ هیس (تنها مسیر مجاز دهلیز-بطن)</li>
+    <li>شاخه‌های راست/چپ → فیبرهای پورکنژ (سرعت ۴ m/s)</li>
+  </ol>
+
+  <h3 class="sec">چرخهٔ قلبی، حجم‌ها و صداها</h3>
+  <p>سیکل کامل ≈ ۰.۸s (سیستول ۰.۳s + دیاستول ۰.۵s) در HR=75. تاکی‌کاردی عمدتاً دیاستول را کوتاه می‌کند.</p>
+  <table>
+    <thead><tr><th>پارامتر</th><th>مقدار طبیعی</th></tr></thead>
+    <tbody>
+      <tr><td>EDV</td><td>۱۱۰-۱۲۰ ml</td></tr>
+      <tr><td>ESV</td><td>۴۰-۵۰ ml</td></tr>
+      <tr><td>SV</td><td>≈۷۰ ml (تا ۱۰۰+ در ورزش)</td></tr>
+      <tr><td>EF = SV/EDV×۱۰۰</td><td>≈۶۰٪</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>صداهای قلبی</caption>
+    <thead><tr><th>صدا</th><th>منشأ</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td>بسته‌شدن دریچهٔ AV (میترال/سه‌لتی) — شروع سیستول</td></tr>
+      <tr><td>S2</td><td>بسته‌شدن دریچهٔ نیم‌هلالی (آئورت/ریوی) — شروع دیاستول</td></tr>
+      <tr><td>S3</td><td>پرشدن سریع بطنی — گاهی نرمال در جوانان</td></tr>
+      <tr><td>S4</td><td>انقباض فعال دهلیزی در بطن کم‌انعطاف</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">برون‌ده قلبی و تنظیمات</h3>
+  <div class="box formula">
+    <div class="box-title">📐 برون‌ده قلبی</div>
+    <div class="formula-big">CO = HR × SV</div>
+    <p style="margin:0">استراحت ≈ ۵-۶ L/min &middot; فعالیت ۱۵-۲۰ &middot; ورزشکار حرفه‌ای تا ۳۰-۳۵ L/min</p>
+  </div>
+  <ul>
+    <li><b class="term">فرانک-استارلینگ</b>: پیش‌بار (Preload=EDV) ↑ → کشش فیبر → قدرت انقباض ↑</li>
+    <li><b class="term">پس‌بار (Afterload)</b>: فشار آئورت که بطن باید بر آن غلبه کند</li>
+    <li><b class="term">رفلکس بین‌بریج</b>: کشش دهلیز راست → افزایش رفلکسی HR (اثر کمتر از استارلینگ)</li>
+    <li>سمپاتیک: HR تا ۲۰۰، اینوتروپ مثبت، هدایت AV سریع‌تر | پاراسمپاتیک (واگ): عمدتاً روی SA/AV، اثر بطنی کم</li>
+    <li>هایپرکالمی: اتساع و ضعف قلب، مهار AV | هایپرکلسمی: افزایش قدرت انقباض</li>
+  </ul>
+
+  <h3 class="sec">ECG</h3>
+  <table>
+    <thead><tr><th>موج/فاصله</th><th>مدت/ولتاژ</th><th>معنی</th></tr></thead>
+    <tbody>
+      <tr><td>موج P</td><td>۰.۰۸-۰.۱۲s</td><td>دپلاریزاسیون دهلیزی</td></tr>
+      <tr><td>QRS</td><td>—</td><td>دپلاریزاسیون بطنی</td></tr>
+      <tr><td>موج T</td><td>—</td><td>رپلاریزاسیون بطنی</td></tr>
+    </tbody>
+  </table>
+  <div class="box formula">
+    <div class="box-title">📐 قانون آینتهوون</div>
+    <div class="formula-big">D&#8544; + D&#8546; = D&#8545;</div>
+    <p style="margin:0">اشتقاق I: RA(−)→LA(+) &middot; II: RA(−)→LL(+) &middot; III: LA(−)→LL(+)</p>
+  </div>
+
+  <h3 class="sec">پاتولوژی‌های قلبی</h3>
+  <table>
+    <thead><tr><th>وضعیت</th><th>مکانیسم/نکته</th></tr></thead>
+    <tbody>
+      <tr><td>پریکاردیت</td><td>التهاب پریکارد → فریکشن راب، مهار پرشدن دیاستولی</td></tr>
+      <tr><td>بلوک کامل AV</td><td>بطن با پیس‌میکر ذخیره (۲۵-۴۰/min) — نیاز به پیس‌میکر مصنوعی</td></tr>
+      <tr><td>نارسایی بطن راست</td><td>ادم اندام محیطی</td></tr>
+      <tr><td>نارسایی بطن چپ</td><td>ادم ریوی</td></tr>
+      <tr><td>فیبریلاسیون دهلیزی</td><td>بدون موج P</td></tr>
+      <tr><td>فیبریلاسیون بطنی</td><td>بدون QRS/T — کشنده</td></tr>
+      <tr><td>آنژین/MI</td><td>انسداد نسبی/کامل کرونر</td></tr>
+    </tbody>
+  </table>
+  <div class="box pharma">
+    <div class="box-title">💊 داروها</div>
+    <p>دیژیتال/کاتکول‌آمین‌ها: اینوتروپ مثبت | مسدودکنندهٔ کانال کلسیم: شل‌کنندهٔ عروق، کاهش فشار</p>
+  </div>
+</section>
+<section class="chapter" data-c="cir" id="cir">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۴</span>
+    <h2>فیزیولوژی گردش خون</h2>
+    <span class="sub">همودینامیک &middot; میکروسیرکولاسیون &middot; تنظیم عصبی-کلیوی</span>
+  </div>
+
+  <h3 class="sec">توزیع حجم خون و بیوفیزیک</h3>
+  <p>حجم کل خون ≈ ۵L: وریدها ۶۴٪ &middot; شریان‌های بزرگ/متوسط ۱۳٪ &middot; شریانچه/مویرگ ۷٪ &middot; ریوی ۹٪ &middot; قلب ۷٪</p>
+  <div class="box formula">
+    <div class="box-title">📐 سرعت جریان</div>
+    <div class="formula-big">V = Q / A</div>
+    <p style="margin:0">آئورت: A≈2.5cm² → V=33cm/s &nbsp;|&nbsp; مویرگ‌ها: A≈2500cm² → V≈0.3mm/s (زمان کافی برای تبادل)</p>
+  </div>
+  <div class="box formula">
+    <div class="box-title">📐 قانون پوازوی</div>
+    <div class="formula-big">R = 8ηL / πr⁴</div>
+    <p style="margin:0">شعاع به توان ۴! کوچک‌ترین تغییر قطر → تغییر شگرف مقاومت. ویسکوزیته وابسته به هماتوکریت (پلی‌سیتمی: تا ۱۰ برابر آب)</p>
+  </div>
+  <p><b class="term">عدد رینولدز</b> (N<sub>R</sub>=ρdv/η) بالای ۲۰۰۰ → جریان گردبادی (Turbulent) → سوفل.</p>
+
+  <h3 class="sec">کمپلیانس، فشار نبض و سیستم وریدی</h3>
+  <div class="box formula">
+    <div class="box-title">📐 کمپلیانس عروقی</div>
+    <div class="formula-big">C = ΔV / ΔP</div>
+    <p style="margin:0">کمپلیانس ورید ≈ ۲۴ برابر شریان معادل (مخزن ظرفیتی)</p>
+  </div>
+  <ul>
+    <li><b class="term">فشار نبض (PP) = P<sub>سیس</sub> − P<sub>دیاس</sub></b> — با کاهش کمپلیانس شریانی (آترواسکلروز) بالا می‌رود؛ با فاصله از قلب Damping می‌شود.</li>
+    <li><b class="term">CVP</b> (فشار دهلیز راست) ≈ 0 mmHg. در ایستادن، فشار وریدی کف پا تا +۹۰mmHg (پمپ عضلانی ساق + دریچهٔ یک‌طرفه آن را جبران می‌کند؛ آسیب دریچه = واریس).</li>
+  </ul>
+
+  <h3 class="sec">موازنهٔ استارلینگ و لنف</h3>
+  <div class="box formula">
+    <div class="box-title">📐 فیلتراسیون خالص مویرگی</div>
+    <div class="formula-big">NF = Kf·[(Pc−Pif) − (πp−πif)]</div>
+    <p style="margin:0">Pc≈30 &middot; Pif≈−3 &middot; πp≈28 (پروتئین پلاسما) &middot; πif≈8 mmHg</p>
+  </div>
+  <p>روزانه ۲۰L فیلتره می‌شود؛ ۱۸L در انتهای وریدی بازجذب؛ <b>~۲L مابقی از طریق لنف</b> (تنها مسیر بازگشت پروتئین بزرگ) بازمی‌گردد. <b class="term">وازوموشن</b>: انقباض/اتساع متناوب مت‌آرتریول‌ها.</p>
+
+  <h3 class="sec">تنظیم موضعی و هورمونی جریان بافتی</h3>
+  <ul>
+    <li><b class="term">نظریهٔ وازودیلاتور</b>: آدنوزین، CO₂، H⁺، K⁺، هیستامین</li>
+    <li><b class="term">نظریهٔ کمبود اکسیژن</b>: نبود O₂ برای انقباض عضلهٔ صاف عروق</li>
+    <li><b class="term">خودتنظیمی (Autoregulation)</b> ۷۰-۱۷۵mmHg: نظریهٔ متابولیک + <b>میوژنیک (اثر بیلیس)</b></li>
+    <li><b class="term">NO</b> (اندوتلیوم، پاسخ به Shear Stress) → گشادکننده قوی | <b class="term">اندوتلین</b> → منقبض‌کننده</li>
+    <li>تنظیم مزمن: <b class="term">VEGF</b> → رگ‌زایی</li>
+    <li>هورمون‌های منقبض‌کننده: نوراپی‌نفرین/اپی‌نفرین (α1)، آنژیوتانسین II، ADH | گشادکننده: برادی‌کینین، هیستامین</li>
+  </ul>
+
+  <h3 class="sec">تنظیم عصبی سریع فشار خون</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">بارورفلکس</h4>
+      <p>سینوس کاروتید (عصب هرینگ→زبانی‌حلقی) و قوس آئورت (واگ). محدودهٔ کاری ۵۰-۱۸۰mmHg. تطابق‌پذیر در ۲۴-۴۸h → نقشی در تنظیم درازمدت ندارد.</p>
+    </div>
+    <div class="card">
+      <h4 class="sub3">شیمیورسپتورها</h4>
+      <p>اجسام کاروتید/آئورت، حساس به O₂↓ CO₂↑ H⁺↑؛ فعال در فشار زیر ۸۰mmHg.</p>
+    </div>
+  </div>
+  <ul>
+    <li><b class="term">واکنش ایسکمیک CNS</b>: فشار زیر ۶۰ (به‌ویژه زیر ۲۰) mmHg → طوفان سمپاتیک حداکثری</li>
+    <li><b class="term">واکنش کوشینگ</b>: فشار داخل جمجمه↑ → فشار خون↑↑ + برادیکاردی</li>
+    <li>گیرندهٔ کم‌فشار دهلیزی → ANP، رفلکس بین‌بریج</li>
+  </ul>
+
+  <h3 class="sec">تنظیم کلیوی و RAAS</h3>
+  <p><b class="term">دیورز/ناتریورز فشاری</b>: بهرهٔ بی‌نهایت — فشار را دقیقاً به نقطهٔ تعادل بازمی‌گرداند.</p>
+  <p><b class="term">رنین</b> (سلول JG) → آنژیوتانسینوژن→AngI →(ACE در ریه)→ <b>AngII</b>: انقباض شریانچه، انقباض وابران کلیوی، تحریک آلدوسترون، تحریک ADH و تشنگی.</p>
+  <div class="box formula">
+    <div class="box-title">📐 MAP و PP</div>
+    <div class="formula-big">PP = Psys − Pdia</div>
+  </div>
+
+  <h3 class="sec">گردش خون کرونر</h3>
+  <ul>
+    <li>جریان کرونر استراحت ≈ ۲۲۵ mL/min (۴-۵٪ CO)</li>
+    <li><b class="term">در سیستول بطن چپ، جریان کرونر چپ تقریباً صفر می‌شود</b> (فشردگی مکانیکی) → قلب چپ عمدتاً در <b>دیاستول</b> خون می‌گیرد؛ تاکی‌کاردی خطرناک است.</li>
+    <li>تنظیم عمدتاً متابولیک: <b class="term">آدنوزین</b> قوی‌ترین وازودیلاتور کرونری؛ اثر غیرمستقیم سمپاتیک (متابولیسم↑) بر اثر مستقیم (α1) غالب است.</li>
+  </ul>
+
+  <h3 class="sec">واژه‌نامهٔ تند</h3>
+  <div class="taglist">
+    <span class="tag">همودینامیک</span><span class="tag">کمپلیانس</span><span class="tag">استارلینگ</span>
+    <span class="tag">بین‌بریج</span><span class="tag">آدنوزین</span><span class="tag">کوشینگ</span><span class="tag">رنین</span>
+  </div>
+</section>
+<section class="chapter" data-c="dig" id="dig">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۵</span>
+    <h2>فیزیولوژی گوارش</h2>
+    <span class="sub">بافت‌شناسی &middot; کنترل عصبی-هورمونی &middot; دهان تا کولون</span>
+  </div>
+
+  <h3 class="sec">اعمال دستگاه گوارش و بافت جدار</h3>
+  <ul>
+    <li>هضم و جذب، دفع سموم، کمک به سنتز RBC (فاکتور داخلی برای B12)، تأمین ویتامین‌ها (K برای انعقاد)</li>
+  </ul>
+  <table>
+    <caption>لایه‌های جدار لولهٔ گوارش (داخل→خارج)</caption>
+    <thead><tr><th>لایه</th><th>ویژگی</th></tr></thead>
+    <tbody>
+      <tr><td>مخاطی</td><td>اپیتلیوم + لامینا پروپریا + عضلهٔ مخاطی</td></tr>
+      <tr><td>زیرمخاط</td><td>شبکهٔ <b class="term">مایسنر</b> — ترشح، جریان خون موضعی</td></tr>
+      <tr><td>عضلانی خارجی</td><td>حلقوی داخلی + طولی خارجی؛ شبکهٔ <b class="term">آوئرباخ (میانتریک)</b> — حرکات</td></tr>
+      <tr><td>سروزا</td><td>بخشی از صفاق</td></tr>
+    </tbody>
+  </table>
+  <p>عضلهٔ صاف گوارشی <b class="term">تک‌واحدی</b> است. <b class="term">امواج آهسته</b> (سلول‌های ICC کاخال؛ پتانسیل استراحت ۵۰- تا ۶۰-mV، فرکانس پایه: معده ۳/min، دوازدهه ۱۲/min) → با رسیدن به آستانه (۴۰-mV) <b class="term">پتانسیل نیزه‌ای</b> واقعی رخ می‌دهد.</p>
+
+  <h3 class="sec">کنترل عصبی و هورمونی</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">ENS (درونی/ذاتی)</h4>
+      <p><b>آوئرباخ</b>: حرکات دودی/مخلوط‌کننده | <b>مایسنر</b>: ترشح و جذب</p>
+    </div>
+    <div class="card">
+      <h4 class="sub3">ANS (بیرونی)</h4>
+      <p>پاراسمپاتیک (واگ + لگنی S2-S4): تحریکی | سمپاتیک (T5-L2): مهاری</p>
+    </div>
+  </div>
+  <table>
+    <caption>هورمون‌های گوارشی</caption>
+    <thead><tr><th>هورمون</th><th>منشأ</th><th>محرک</th><th>عملکرد</th></tr></thead>
+    <tbody>
+      <tr><td>گاسترین</td><td>سلول G آنتروم</td><td>پپتید/کشش/Ca</td><td>ترشح HCl، رشد مخاط</td></tr>
+      <tr><td>CCK</td><td>سلول I دئودنوم/ژژنوم</td><td>چربی/آمینواسید</td><td>انقباض کیسهٔ صفرا، آنزیم پانکراس، شل اسفنکتر اودی، مهار معده</td></tr>
+      <tr><td>سکرتین</td><td>سلول S دئودنوم</td><td>اسیدیتهٔ کیموس (pH&lt;4.5)</td><td>HCO₃⁻ پانکراس/کبد، مهار اسید معده</td></tr>
+      <tr><td>GIP</td><td>سلول K</td><td>گلوکز/چربی</td><td>تحریک انسولین، مهار اسید و حرکات معده</td></tr>
+      <tr><td>موتیلین</td><td>سلول M</td><td>گرسنگی</td><td>حرکات MMC</td></tr>
+      <tr><td>سوماتواستاتین</td><td>سلول D (پاراکرین)</td><td>اسیدیتهٔ بالا</td><td>مهار گاسترین/اسید</td></tr>
+      <tr><td>هیستامین</td><td>سلول ECL (پاراکرین)</td><td>گاسترین</td><td>تحریک اسید (گیرندهٔ H2)</td></tr>
+    </tbody>
+  </table>
+  <p>رفلکس‌ها: کاملاً درونی (ENS) | طولانی پیش‌مهره‌ای مثل <b class="term">انتروگاستریک</b> | سراسری CNS مثل <b class="term">گاستروگاستریک</b></p>
+
+  <h3 class="sec">دهان، بزاق و بلع</h3>
+  <p>جویدن: رفلکسی، عصب سه‌قلو (V). بزاق ≈ 1L/day. مکانیسم دومرحله‌ای: آسینوس (ایزوتونیک، آمیلاز+موسین) → مجرا (بازجذب Na/Cl، ترشح K/HCO₃) → <b>هایپوتونیک نهایی</b>.</p>
+  <p>پاراسمپاتیک: بزاق رقیق پرحجم (موسکارینی) | سمپاتیک: بزاق غلیظ کم‌حجم (β-آدرنرژیک)</p>
+  <ol>
+    <li>مرحلهٔ دهانی (ارادی)</li>
+    <li>مرحلهٔ حلقی (رفلکسی): اپی‌گلوت، بستن راه هوایی، شل‌شدن UES</li>
+    <li>مرحلهٔ مروی: حرکت دودی اولیه/ثانویه؛ <b class="term">شلی پذیرشی</b> LES (واگ) — نقص آن = <b>آکالازی</b></li>
+  </ol>
+
+  <h3 class="sec">معده</h3>
+  <p>ذخیرهٔ ۱.۵L بدون افزایش فشار (شلی پذیرشی). <b class="term">حرکت پس‌زنی (Retropulsion)</b> در آنتروم → کیموس.</p>
+  <table>
+    <thead><tr><th>سلول</th><th>ترشح</th></tr></thead>
+    <tbody>
+      <tr><td>جداری (Parietal)</td><td>HCl + فاکتور داخلی</td></tr>
+      <tr><td>اصلی (Chief)</td><td>پپسینوژن</td></tr>
+      <tr><td>سلول G (آنتروم)</td><td>گاسترین</td></tr>
+      <tr><td>سلول D (آنتروم)</td><td>سوماتواستاتین</td></tr>
+    </tbody>
+  </table>
+  <div class="box gold">
+    <div class="box-title">⭐ بیوفیزیک ترشح HCl</div>
+    <p>H₂O→H⁺+OH⁻ &middot; پمپ <b>H⁺/K⁺-ATPase</b> لومنی &middot; OH⁻+CO₂ →(CA)→ HCO₃⁻ &middot; خروج HCO₃⁻ در تبادل با Cl⁻ = <b>موج قلیایی (Alkaline Tide)</b> &middot; H⁺+Cl⁻→HCl در لومن</p>
+  </div>
+  <p>فازهای ترشح اسید: <b>سفالیک ۳۰٪</b> (واگ) &middot; <b>گاستریک ۶۰٪</b> (کشش/گاسترین) &middot; <b>اینتریک ۱۰٪</b></p>
+
+  <h3 class="sec">روده باریک، پانکراس، صفرا، کولون</h3>
+  <ul>
+    <li>حرکات: قطعه‌قطعه‌کننده (مخلوط) &middot; دودی (انتقال) &middot; MMC رفتگر (موتیلین، بین وعده‌ها)</li>
+    <li>غدد برونر (دوازدهه، موکوس قلیایی) &middot; کریپت لیبرکوهن (آب/الکترولیت) &middot; اسفنکتر ایلئوسکال</li>
+  </ul>
+  <table>
+    <caption>ترشحات برون‌ریز پانکراس</caption>
+    <tbody>
+      <tr><td>آمیلاز، لیپاز، فسفولیپاز</td><td>هضم قند و چربی</td></tr>
+      <tr><td>تریپسینوژن، کیموتریپسینوژن (غیرفعال)</td><td>فعال‌سازی توسط <b>انتروکیناز</b> دئودنومی</td></tr>
+      <tr><td>آب + HCO₃⁻</td><td>تحریک با سکرتین؛ خنثی‌سازی اسید دئودنوم</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">میسل‌ها</b>: نمک صفراوی + لستین دور چربی. <b class="term">چرخهٔ انتروهپاتیک</b>: &gt;۹۴٪ نمک صفراوی در ایلئوم بازجذب و به کبد بازمی‌گردد. کولون: فاقد آنزیم، فقط موکوس قلیایی.</p>
+</section>
+<section class="chapter" data-c="res" id="res">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۶</span>
+    <h2>فیزیولوژی تنفس</h2>
+    <span class="sub">مکانیک تهویه &middot; کمپلیانس &middot; تبادل و انتقال گاز &middot; کنترل مرکزی</span>
+  </div>
+
+  <h3 class="sec">ساختار مجاری هوایی</h3>
+  <p><b class="term">تنفس داخلی/سلولی</b> (میتوکندری، تولید ATP) در برابر <b class="term">تنفس خارجی</b> (تبادل فیزیکی گاز).</p>
+  <p>نای: ۱۵-۲۰ حلقهٔ غضروفی C شکل. تقسیم به ۲۳ انشعاب:</p>
+  <table>
+    <thead><tr><th>منطقه</th><th>انشعاب</th><th>نقش</th></tr></thead>
+    <tbody>
+      <tr><td>هدایتی</td><td>0-16</td><td>فاقد آلوئول؛ گرم/مرطوب/فیلتر</td></tr>
+      <tr><td>بینابینی</td><td>17-19</td><td>آغاز تبادل محدود</td></tr>
+      <tr><td>تنفسی</td><td>20-23</td><td>تبادل کامل گاز</td></tr>
+    </tbody>
+  </table>
+  <p>عضلهٔ صاف بیشترین نسبت در <b class="term">برونشیول انتهایی</b> — نقطهٔ اصلی تنظیم مقاومت. <b class="term">آسانسور مژک‌دار</b>: انتقال موکوس به حلق (سیگار آن را مختل می‌کند).</p>
+
+  <h3 class="sec">گردش خون ریوی و پرده جنب</h3>
+  <ul>
+    <li>فشار ریوی ≈ ۲۵/۸ (میانگین ۱۵) mmHg در مقابل سیستمیک ۱۲۰/۸۰ (میانگین ۱۰۰) — مقاومت کم به‌علت اتساع‌پذیری و انشعابات موازی فراوان</li>
+    <li><b class="term">شنت فیزیولوژیک</b>: خون برونشی مستقیم وارد ورید ریوی → افت ۵-۷٪ PO₂ نهایی</li>
+    <li>پردهٔ جنب: لغزندگی + قفل فیزیکی (مثل دو شیشهٔ خیس) → ریه از قفسه تبعیت می‌کند</li>
+    <li>اعمال غیرتنفسی: فیلتر لخته، ACE (AngI→AngII)، مخزن ۹٪ حجم خون</li>
+  </ul>
+
+  <h3 class="sec">مکانیک تهویه</h3>
+  <div class="box formula">
+    <div class="box-title">📐 قانون بویل</div>
+    <div class="formula-big">P₁V₁ = P₂V₂</div>
+  </div>
+  <ul>
+    <li><b class="term">دم فعال</b>: دیافراگم (۶۰-۷۵٪ حجم دم) + بین‌دنده‌ای خارجی → فشار حبابچه‌ای ۱-mmHg</li>
+    <li><b class="term">بازدم عادی غیرفعال</b>: کشش ارتجاعی ریه → فشار حبابچه‌ای ۱+mmHg</li>
+    <li><b class="term">بازدم فعال</b> (تنفس&gt;۳۰/min): عضلات شکمی + بین‌دنده‌ای داخلی</li>
+  </ul>
+
+  <h3 class="sec">کمپلیانس، لاپلاس و سورفاکتانت</h3>
+  <div class="box formula">
+    <div class="box-title">📐 قانون لاپلاس</div>
+    <div class="formula-big">P = 2T / r</div>
+    <p style="margin:0">حبابچهٔ کوچک‌تر، فشار مچاله‌کنندهٔ بیشتر → بدون سورفاکتانت کلاپس می‌کند</p>
+  </div>
+  <p><b class="term">سورفاکتانت</b>: فسفولیپید (DPPC عمده) از <b>سلول تیپ II</b>؛ از هفتهٔ ۲۵ تا ۳۲ بارداری بالغ می‌شود. کاهش کمپلیانس: فیبروز یا کمبود سورفاکتانت.</p>
+
+  <h3 class="sec">اسپیرومتری</h3>
+  <table>
+    <thead><tr><th>پارامتر</th><th>مقدار</th></tr></thead>
+    <tbody>
+      <tr><td>TV (حجم جاری)</td><td>500 ml</td></tr>
+      <tr><td>IRV</td><td>3000 ml</td></tr>
+      <tr><td>ERV</td><td>1100 ml</td></tr>
+      <tr><td>RV (غیرقابل اندازه‌گیری مستقیم)</td><td>1200 ml</td></tr>
+      <tr><td>VC = TV+IRV+ERV</td><td>4600 ml</td></tr>
+      <tr><td>FRC = ERV+RV</td><td>2300 ml</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">تبادل و انتقال گاز</h3>
+  <table>
+    <caption>فشار سهمی گازها (mmHg)</caption>
+    <thead><tr><th></th><th>هوای جو</th><th>آلوئول</th><th>خون وریدی</th></tr></thead>
+    <tbody>
+      <tr><td>O₂</td><td>159</td><td>104</td><td>40</td></tr>
+      <tr><td>CO₂</td><td>0.3</td><td>40</td><td>45</td></tr>
+    </tbody>
+  </table>
+  <p>غشای تنفسی ۶ لایه، ضخامت ۰.۲-۰.۵ میکرومتر؛ تعادل گاز در <b>۰.۲۵ ثانیه</b> کامل (عبور RBC ۰.۷۵s → فاکتور ایمنی ۳ برابری).</p>
+  <div class="grid2">
+    <div class="card">
+      <h4 class="sub3">انتقال O₂</h4>
+      <p>محلول در پلاسما ۳٪ &middot; متصل به Hb ۹۷٪ (هر گرم Hb تا ۱.۳۴ ml O₂)</p>
+    </div>
+    <div class="card">
+      <h4 class="sub3">انتقال CO₂</h4>
+      <p>بی‌کربنات ۷۰٪ (کربنیک انیدراز) &middot; کربامینو‌هموگلوبین ۲۳٪ &middot; محلول در پلاسما ۷٪</p>
+    </div>
+  </div>
+  <p><b class="term">اثر بوهر</b>: شیفت به راست (تخلیهٔ آسان‌تر O₂ در بافت) با ↑pH پایین، ↑دما، ↑CO₂، ↑2,3-DPG.</p>
+
+  <h3 class="sec">کنترل عصبی-شیمیایی تنفس</h3>
+  <table>
+    <thead><tr><th>مرکز</th><th>محل</th><th>نقش</th></tr></thead>
+    <tbody>
+      <tr><td>DRG</td><td>بصل‌النخاع خلفی</td><td>ریتم پایهٔ دم</td></tr>
+      <tr><td>VRG</td><td>بصل‌النخاع قدامی</td><td>بازدم فعال/سرفه/ورزش</td></tr>
+      <tr><td>پنوموتاکسیک</td><td>پل مغزی فوقانی</td><td>محدودکنندهٔ زمان دم (فرکانس↑)</td></tr>
+      <tr><td>آپنوستیک</td><td>پل مغزی تحتانی</td><td>طولانی‌کنندهٔ دم</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">رفلکس هرینگ-برویر</b>: گیرندهٔ کششی برونش → واگ → توقف دم (محافظتی)</p>
+  <ul>
+    <li>گیرندهٔ شیمیایی مرکزی (بصل‌النخاع): پاسخ به H⁺ حاصل از CO₂ در CSF (H⁺ خون از BBB رد نمی‌شود)</li>
+    <li>گیرندهٔ شیمیایی محیطی (کاروتید/آئورت): حساس به افت شدید O₂ (&lt;60mmHg)</li>
+  </ul>
+
+  <h3 class="sec">پاتوفیزیولوژی تنفسی</h3>
+  <table>
+    <thead><tr><th>بیماری</th><th>مکانیسم</th></tr></thead>
+    <tbody>
+      <tr><td>پنوموتوراکس</td><td>هوا وارد فضای پلور → کلاپس ریه</td></tr>
+      <tr><td>NRDS نوزادان</td><td>عدم تکامل سلول تیپ II (&lt;هفتهٔ ۲۸) → کمپلیانس پایین</td></tr>
+      <tr><td>آمفیزم</td><td>تخریب الاستین → RV بالا</td></tr>
+      <tr><td>فیبروز کیستیک</td><td>نقص کانال کلر → موکوس غلیظ</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="chapter" data-c="kid" id="kid">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۷</span>
+    <h2>فیزیولوژی کلیه</h2>
+    <span class="sub">GFR &middot; خودتنظیمی &middot; بازجذب توبولی &middot; تغلیظ ادرار</span>
+  </div>
+
+  <h3 class="sec">اعمال فیزیولوژیک کلیه</h3>
+  <ul>
+    <li>تنظیم حجم ECF و فشار شریانی؛ تنظیم اسمولالیته (نرمال ۲۹۰ mOsm/L)؛ دفع اوره/کراتینین/اسید اوریک؛ تنظیم pH</li>
+    <li>غدد درون‌ریز: <b class="term">اریتروپویتین</b> (کم‌اکسیژنی) &middot; <b class="term">رنین</b> &middot; فعال‌سازی ویتامین D (۱و۲۵-دی‌هیدروکسی) &middot; گلوکونئوژنز</li>
+  </ul>
+
+  <h3 class="sec">آناتومی و ساختار عروقی نفرون</h3>
+  <p>وزن هر کلیه ≈ ۱۵۰g، رتروپریتونئال. کورتکس + مدولا (هرم‌های کلیوی) → پاپیلا → کالیکس مینور/ماژور → لگنچه → میزنای.</p>
+  <p>کسر کلیوی ≈ ۲۲٪ CO ≈ ۱۲۰۰ ml/min. هر کلیه &gt;۱ میلیون نفرون.</p>
+  <table>
+    <thead><tr><th></th><th>مویرگ گلومرولی</th><th>مویرگ دورلوله‌ای</th></tr></thead>
+    <tbody>
+      <tr><td>فشار</td><td>بالا (۶۰mmHg)</td><td>پایین</td></tr>
+      <tr><td>نقش</td><td>فیلتراسیون</td><td>بازجذب/ترشح</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">نفرون قشری</b> (۸۰٪): قوس هنله کوتاه | <b class="term">نفرون ژوکستامدولاری</b> (۲۰٪): قوس هنله بلند + عروق مستقیم (Vasa Recta) → تغلیظ ادرار</p>
+
+  <h3 class="sec">سد فیلتراسیون و نیروهای استارلینگ GFR</h3>
+  <p>۳ لایه: اندوتلیوم منفذدار → غشای پایه (بار منفی) → پودوسیت/پدیسل (بار منفی) — دافع پروتئین پلاسما</p>
+  <div class="box formula">
+    <div class="box-title">📐 فشار تصفیهٔ خالص (NFP) و GFR</div>
+    <div class="formula-big">NFP = P_GC − P_BC − π_GC = 60 − 18 − 32 = 10 mmHg</div>
+    <div class="formula-big">GFR = Kf × NFP = 12.5 × 10 = 125 ml/min (≈180 L/day)</div>
+  </div>
+
+  <h3 class="sec">خودتنظیمی GFR و فیدبک توبولوگلومرولی (TGF)</h3>
+  <p>پایداری GFR در فشار ۷۵-۱۶۰mmHg با دو مکانیسم:</p>
+  <ol>
+    <li><b class="term">میوژنیک</b>: فشار↑ → کشش شریانچهٔ آوران → کانال Ca حساس به کشش → انقباض خودکار</li>
+    <li><b class="term">TGF</b> (دستگاه JGA = ماکولا دنسا + سلول‌های JG): افت GFR → افت NaCl در ماکولا دنسا → (الف) اتساع آوران + (ب) رنین↑→AngII→انقباض وابران → ترمیم GFR</li>
+  </ol>
+
+  <h3 class="sec">بازجذب و ترشح توبولی</h3>
+  <p>فیلتراسیون ۱۸۰L/day در برابر دفع نهایی ۱.۵L/day (بازجذب &gt;۹۹٪). <b class="term">لولهٔ پروگزیمال</b>: ۶۵٪ Na/آب/K + اکثر گلوکز و اسیدآمینه.</p>
+  <ul>
+    <li>پمپ قاعده‌ای‌جانبی Na-K-ATPase → گرادیان</li>
+    <li>SGLT (هم‌انتقالی ثانویه Na-گلوکز)</li>
+    <li>ترشح H⁺ در تبادل با Na (پمپ ضدانتقال) → بازجذب ۸۵٪ HCO₃⁻ پلاسما</li>
+    <li>ترشح توبولی مواد خارجی: اسید اوریک، پنی‌سیلین، سالیسیلات</li>
+  </ul>
+
+  <h3 class="sec">حداکثر انتقال (Tm) و آستانهٔ دفع</h3>
+  <div class="box formula">
+    <div class="box-title">📐 بار توبولی</div>
+    <div class="formula-big">Tubular Load = GFR × Px</div>
+  </div>
+  <p>SGLT سقف ≈ ۳۷۵ mg/min. <b class="term">آستانهٔ دفع گلوکز</b> ≈ ۱۸۰ mg/dl (بار توبولی ۲۲۰mg/min) → گلوکوزوری</p>
+
+  <h3 class="sec">تغلیظ ادرار</h3>
+  <p>نیاز به: (۱) ADH بالا (آکواپورین) + (۲) فوق‌اسمولالیتهٔ مدولا (تا ۱۲۰۰ mOsm/L)</p>
+  <ul>
+    <li><b class="term">شاخهٔ ضخیم صاعد هنله</b>: نفوذناپذیر به آب، پمپ <b>NKCC2 (1Na-2Cl-1K)</b> — هدف <b>فوروزماید</b></li>
+    <li><b class="term">گردش مجدد اوره</b>: تا نیمی از اسمولالیتهٔ مدولا</li>
+    <li><b class="term">عروق مستقیم (Vasa Recta)</b>: تبادل‌کنندهٔ معکوس (Countercurrent) — جریان اندک (۱-۲٪) مانع شسته‌شدن شیب غلظت</li>
+  </ul>
+
+  <h3 class="sec">کلیرنس کلیوی</h3>
+  <div class="box formula">
+    <div class="box-title">📐 فرمول کلیرنس</div>
+    <div class="formula-big">Cx = (Ux × V) / Px</div>
+  </div>
+  <table>
+    <thead><tr><th>ماده</th><th>کلیرنس</th><th>دلیل</th></tr></thead>
+    <tbody>
+      <tr><td>اینولین</td><td>= GFR</td><td>فقط فیلتره، بدون بازجذب/ترشح — استاندارد طلایی</td></tr>
+      <tr><td>کراتینین</td><td>≈ GFR</td><td>معیار بالینی رایج</td></tr>
+      <tr><td>گلوکز</td><td>= صفر</td><td>بازجذب ۱۰۰٪</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">کنترل عصبی-هورمونی و تشنگی</h3>
+  <table>
+    <thead><tr><th>هورمون</th><th>هدف</th><th>اثر</th></tr></thead>
+    <tbody>
+      <tr><td>آنژیوتانسین II</td><td>پروگزیمال + وابران</td><td>بازجذب Na/آب↑، فشار↑</td></tr>
+      <tr><td>آلدوسترون</td><td>دیستال/مجرای جمع‌کننده</td><td>بازجذب Na، ترشح K</td></tr>
+      <tr><td>ADH</td><td>مجرای جمع‌کننده مدولا</td><td>آکواپورین↑ → آب↑</td></tr>
+      <tr><td>ANP</td><td>بومن/مجرای جمع‌کننده</td><td>GFR↑، مهار بازجذب Na/آب</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">اسمورسپتور هیپوتالاموس</b>: اسمولالیته↑ → ADH↑. محرک‌های تشنگی: اسمولالیته↑، حجم/فشار↓، AngII، خشکی دهان.</p>
+  <div class="box formula">
+    <div class="box-title">📐 تخمین اسمولالیتهٔ پلاسما</div>
+    <div class="formula-big">Osm ≈ 2[Na⁺] + Glucose/18 + Urea/6</div>
+  </div>
+</section>
+<section class="chapter" data-c="gla" id="gla">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۸</span>
+    <h2>فیزیولوژی غدد درون‌ریز</h2>
+    <span class="sub">هیپوفیز &middot; تیروئید &middot; آدرنال</span>
+  </div>
+
+  <h3 class="sec">هیپوفیز — هورمون رشد (GH)</h3>
+  <div class="grid3">
+    <div class="card"><h4 class="sub3">هایپرپلازی</h4><p>افزایش تعداد سلول (میتوز)</p></div>
+    <div class="card"><h4 class="sub3">هایپرتروفی</h4><p>افزایش حجم سلول</p></div>
+    <div class="card"><h4 class="sub3">رشد ماتریکس</h4><p>استخوان/غضروف</p></div>
+  </div>
+  <p>GH عمدتاً از طریق <b class="term">IGF-1 (سوماتومدین C)</b> کبدی/غضروفی عمل می‌کند.</p>
+  <table>
+    <thead><tr><th>متابولیسم</th><th>اثر GH</th></tr></thead>
+    <tbody>
+      <tr><td>پروتئین</td><td>آنابولیک: ورود اسیدآمینه↑، رونویسی/ترجمه↑، کاتابولیسم↓</td></tr>
+      <tr><td>چربی</td><td>لیپولیتیک: HSL↑ → FFA↑ → کتوز احتمالی</td></tr>
+      <tr><td>کربوهیدرات</td><td>دیابتوژنیک: مصرف گلوکز↓، مقاومت انسولین↑ → «دیابت هیپوفیزی»</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>قبل از بلوغ: رشد طولی استخوان | بعد از بلوغ: فقط رشد عرضی</li>
+    <li>محرک ترشح: هیپوگلیسمی، FFA↓، ورزش/استرس، خواب عمیق (NREM 3-4)، گرسنگی، استروژن/تستوسترون</li>
+    <li>مهارکننده: هیپرگلیسمی، FFA↑، پیری/چاقی، سوماتومدین C (فیدبک منفی)</li>
+    <li>تنظیم: GHRH (تحریکی) / سوماتواستاتین (مهاری) از هیپوتالاموس</li>
+  </ul>
+  <p>هیپوفیز خلفی: <b class="term">ADH</b> (گیرندهٔ V2 → آکواپورین-۲) و <b class="term">اکسیتوسین</b> (میواپیتلیال پستان + انقباض رحم) — پرولاکتین با دوپامین (PIH) مهار می‌شود.</p>
+
+  <h3 class="sec">تیروئید</h3>
+  <p>فولیکول حاوی <b class="term">کلوئید</b> (تیروگلوبولین). سلول فولیکولار: T3/T4 | سلول C (پارافولیکولار): کلسی‌تونین.</p>
+  <p>بیوسنتز: تله‌اندازی ید (سیمپورتر NIS) → اکسیداسیون → <b class="term">ارگانیکاسیون</b> (اتصال ید به تیروزین) → جفت‌شدن → T3/T4</p>
+  <p>اثرات: BMR↑ (Na-K ATPase↑، میتوکندری↑)، تکامل عصبی جنین حیاتی (کمبود = <b>کرتینیسم</b>)</p>
+
+  <h3 class="sec">آدرنال</h3>
+  <table>
+    <caption>مناطق قشر آدرنال</caption>
+    <thead><tr><th>ناحیه</th><th>هورمون</th><th>کنترل</th></tr></thead>
+    <tbody>
+      <tr><td>زونا گلومرولوزا</td><td>آلدوسترون</td><td>RAAS + K⁺ خون</td></tr>
+      <tr><td>زونا فاسیکولاتا</td><td>کورتیزول</td><td>محور ACTH/CRH</td></tr>
+      <tr><td>زونا رتیکولاریس</td><td>آندروژن ضعیف (DHEA)</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>کورتیزول: گلوکونئوژنز↑ (قند خون↑)، ضدالتهاب (پایدارسازی غشای لیزوزوم)، سرکوب ایمنی. مدولای آدرنال: کاتکول‌آمین‌ها.</p>
+
+  <h3 class="sec">جدول جامع پاتولوژی‌ها</h3>
+  <table>
+    <thead><tr><th>بیماری</th><th>غده</th><th>عامل</th><th>علائم</th></tr></thead>
+    <tbody>
+      <tr><td>آکرومگالی</td><td>هیپوفیز قدامی</td><td>GH↑ پس از بلوغ</td><td>رشد عرضی استخوان، فک بزرگ</td></tr>
+      <tr><td>کرتینیسم</td><td>تیروئید</td><td>کمبود در نوزادی</td><td>عقب‌ماندگی ذهنی، زبان بزرگ</td></tr>
+      <tr><td>گریوز</td><td>تیروئید</td><td>پرکاری (خودایمنی)</td><td>کاهش وزن، تاکی‌کاردی، اگزوفتالمی</td></tr>
+      <tr><td>کوشینگ</td><td>قشر آدرنال</td><td>کورتیزول↑</td><td>صورت ماه‌شکل، بوفالو هامپ، استریا</td></tr>
+      <tr><td>آدیسون</td><td>قشر آدرنال</td><td>نارسایی کامل</td><td>فشار خون↓، تیرگی پوست (ACTH/MSH↑)</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="chapter" data-c="nrv" id="nrv">
+  <div class="chapter-head">
+    <span class="chapter-num">۰۹</span>
+    <h2>فیزیولوژی سیستم عصبی</h2>
+    <span class="sub">نورون &middot; سیناپس &middot; حس و درد &middot; رفلکس &middot; ساقهٔ مغز &middot; ANS</span>
+  </div>
+
+  <h3 class="sec">کلیات و تقسیم‌بندی</h3>
+  <p>سه وظیفه: درک محیط (آوران) → تحلیل (CNS) → پاسخ (وابران). CNS (مغز+نخاع) | PNS (۱۲ زوج کرانیال + ۳۱ زوج نخاعی) | ANS (سمپاتیک/پاراسمپاتیک)</p>
+  <p>مغز: قدامی (نیمکره‌ها + دیانسفالون: تالاموس/هیپوتالاموس) &middot; میانی (پایک مغزی، کالیکولوس) &middot; خلفی (مخچه، پل، بصل‌النخاع)</p>
+
+  <h3 class="sec">نورون و نروگلیا</h3>
+  <p>اجزای نورون: سوما (دیسک نیسل) → دندریت (دریافت) → تپهٔ آکسونی → آکسون → پایانهٔ پیش‌سیناپسی</p>
+  <table>
+    <thead><tr><th>نوع نورون</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>یک‌قطبی کاذب</td><td>گانگلیون ریشهٔ خلفی (DRG)</td></tr>
+      <tr><td>دوقطبی</td><td>شبکیه، بویایی</td></tr>
+      <tr><td>چندقطبی</td><td>نورون‌های حرکتی/واسطه‌ای</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">شوان</b>: میلین PNS (هر سلول یک آکسون) | <b class="term">الیگودندروسیت</b>: میلین CNS (چند آکسون هم‌زمان)</p>
+
+  <h3 class="sec">سیناپس</h3>
+  <table>
+    <thead><tr><th></th><th>الکتریکی</th><th>شیمیایی</th></tr></thead>
+    <tbody>
+      <tr><td>ساختار</td><td>Gap Junction</td><td>شکاف ۲۰۰Å</td></tr>
+      <tr><td>سرعت</td><td>بدون تأخیر</td><td>با تأخیر</td></tr>
+      <tr><td>جهت</td><td>دوطرفه</td><td>یک‌طرفه</td></tr>
+      <tr><td>شیوع در انسان</td><td>نادر</td><td>غالب</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">EPSP</b>: دپلاریزاسیون خفیف تحریکی | <b class="term">IPSP</b>: هیپرپلاریزاسیون مهاری (باز شدن کانال Cl/K)</p>
+  <ul>
+    <li><b class="term">جمع زمانی</b>: ایمپالس‌های پیاپی از یک پایانه پیش از زوال قبلی</li>
+    <li><b class="term">جمع فضایی</b>: چند پایانهٔ مختلف هم‌زمان</li>
+  </ul>
+
+  <h3 class="sec">نوروترانسمیترها</h3>
+  <table>
+    <thead><tr><th></th><th>غیرپپتیدی (کوچک)</th><th>پپتیدی (بزرگ)</th></tr></thead>
+    <tbody>
+      <tr><td>ساخت</td><td>پایانهٔ پیش‌سیناپسی</td><td>سوما</td></tr>
+      <tr><td>وزیکول</td><td>کوچک روشن</td><td>بزرگ متراکم (Dense-core)</td></tr>
+      <tr><td>بازجذب</td><td>دارد (سریع)</td><td>ندارد (هیدرولیز با پپتیداز)</td></tr>
+      <tr><td>سرعت اثر</td><td>میلی‌ثانیه</td><td>ثانیه تا روز</td></tr>
+    </tbody>
+  </table>
+  <p>ACh (نیکوتینی/موسکارینی) &middot; آمین‌ها (نوراپی‌نفرین، دوپامین، سروتونین، هیستامین) &middot; اسیدآمینهٔ مهاری (گلیسین در نخاع، GABA در قشر) &middot; اسیدآمینهٔ تحریکی (گلوتامات، آسپارتات) &middot; <b class="term">NO</b> (بدون وزیکول، مهاری در گوارش و حافظه)</p>
+
+  <h3 class="sec">CSF و سد خونی-مغزی</h3>
+  <p>حجم CSF ≈ ۱۵۰ml؛ تولید در <b class="term">شبکهٔ کوروئید</b> بطن‌ها → بطن ۴ → سوراخ‌های <b>لوشکا و ماژندی</b> → فضای ساب‌آراکنوئید → بازجذب در <b class="term">پرزهای عنکبوتیه</b> (ورید ساژیتال).</p>
+  <p><b class="term">BBB</b>: اتصالات سفت اندوتلیال — مانع مولکول درشت/غیرچرب‌محلول؛ عبور آزاد آب، CO₂، O₂، الکل.</p>
+
+  <h3 class="sec">گیرنده‌های حسی</h3>
+  <p><b class="term">پتانسیل مولد (Generator Potential)</b>: دامنه متناسب با شدت محرک → فرکانس شلیک را تعیین می‌کند.</p>
+  <p><b class="term">سازش (Adaptation)</b>: فازیک/سریع‌سازش (پاچینی) در برابر تونیک/کندسازش (درد، دوک عضلانی)</p>
+  <p>۵ نوع گیرنده: مکانیکی، حرارتی، درد (Nociceptor)، شیمیایی، الکترومغناطیسی (نوری)</p>
+
+  <h3 class="sec">مسیرهای حسی صعودی</h3>
+  <table>
+    <thead><tr><th></th><th>ستون خلفی-لمنیسکوس میانی (DCML)</th><th>قدامی-جانبی (نخاعی-تالاموسی)</th></tr></thead>
+    <tbody>
+      <tr><td>حس</td><td>لمس ظریف، لرزش، وضعیت مفصلی</td><td>درد، حرارت، خارش، قلقلک</td></tr>
+      <tr><td>الیاف</td><td>Aβ (سریع)</td><td>Aδ و C</td></tr>
+      <tr><td>محل تقاطع</td><td>بصل‌النخاع</td><td>همان قطعهٔ نخاعی</td></tr>
+      <tr><td>ایستگاه دوم</td><td>هستهٔ گراسیلیس/کونئاتوس</td><td>شاخ خلفی نخاع</td></tr>
+    </tbody>
+  </table>
+  <p>قشر حسی-پیکری: شکنج پست‌سنترال (برودمن ۱،۲،۳)؛ <b class="term">آدمک حسی</b> متناسب با تراکم گیرنده (دست/لب بزرگ‌تر)</p>
+
+  <h3 class="sec">انتقال و مهار درد</h3>
+  <table>
+    <thead><tr><th></th><th>درد سریع (Aδ)</th><th>درد آهسته (C)</th></tr></thead>
+    <tbody>
+      <tr><td>سرعت</td><td>۱۲-۳۰ m/s</td><td>۰.۵-۲ m/s</td></tr>
+      <tr><td>کیفیت</td><td>تیز، موضعی</td><td>مبهم، سوزشی، اضطرابی</td></tr>
+    </tbody>
+  </table>
+  <div class="box gold">
+    <div class="box-title">⭐ درد ارجاعی (Referral Pain)</div>
+    <p><b>نظریهٔ همگرایی</b>: الیاف درد احشایی و پوستی روی یک نورون ثانویهٔ مشترک همگرا می‌شوند → مغز درد را به پوست نسبت می‌دهد (مثال: درد ایسکمی قلب → بازوی چپ)</p>
+  </div>
+  <p><b class="term">سیستم نزولی مهار درد</b>: PAG (مغز میانی) → هستهٔ رافهٔ ماگنوس (سروتونرژیک) → اینترنورون انکفالین/دینورفین در شاخ خلفی → مهار پیش‌سیناپسی آزادسازی <b>مادهٔ P</b></p>
+
+  <h3 class="sec">رفلکس نخاعی و دوک عضلانی</h3>
+  <p>قوس رفلکس: گیرنده → آوران → مرکز (نخاع) → وابران → عضله. <b class="term">رفلکس زانو (Patellar)</b>: تک‌سیناپسی، Ia → نورون حرکتی α + مهار متقابل همسترینگ</p>
+  <p><b class="term">دوک عضلانی</b>: ~۱۰ فیبر داخل‌دوکی (کیسهٔ هسته‌ای/زنجیرهٔ هسته‌ای)؛ Ia (تغییرات آنی طول) و II (طول استاتیک)</p>
+
+  <h3 class="sec">ساقهٔ مغز و دستگاه دهلیزی</h3>
+  <p>سیستم مشبک: تنظیم هشیاری/خواب؛ مشبک پل مغزی تحریک عضلات ضدجاذبه، مشبک بصل‌النخاع مهار می‌کند.</p>
+  <p>دستگاه دهلیزی: اوتریکول/ساکول (شتاب خطی) + مجاری نیم‌دایره (شتاب زاویه‌ای). خم‌شدن مژه به سمت <b class="term">کینوسیلیوم</b> → دپلاریزاسیون؛ خلاف آن → هیپرپلاریزاسیون.</p>
+
+  <h3 class="sec">مخچه و هسته‌های قاعده‌ای</h3>
+  <p>قشر مخچه: مولکولی → پورکنژ (مهاری) → گرانولر. ورودی: الیاف صعودی (زیتون تحتانی) + الیاف خزه‌ای.</p>
+  <table>
+    <thead><tr><th>پاتولوژی مخچه‌ای</th><th>نمود</th></tr></thead>
+    <tbody>
+      <tr><td>دیس‌متری/آتاکسی</td><td>خطای تخمین مسافت</td></tr>
+      <tr><td>نیستاگموس</td><td>نوسان چشمی</td></tr>
+      <tr><td>لرزش قصدی (Intention Tremor)</td><td>لرزش حین شروع حرکت (نه استراحت!)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>پاتولوژی هستهٔ قاعده‌ای</th><th>محل ضایعه</th><th>نمود</th></tr></thead>
+    <tbody>
+      <tr><td>پارکینسون</td><td>ماده سیاه (دوپامین)</td><td>سفتی، لرزش استراحت، آکینزی</td></tr>
+      <tr><td>آتتوز</td><td>گلوبوس پالیدوس</td><td>حرکات پیچشی مارپیچی</td></tr>
+      <tr><td>کره</td><td>پوتامن</td><td>حرکات پرشی رقص‌مانند</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec">قشر مخ، تکلم و خواب</h3>
+  <table>
+    <thead><tr><th>ناحیه</th><th>محل</th><th>نقش</th><th>آسیب</th></tr></thead>
+    <tbody>
+      <tr><td>ورنیکه</td><td>گیجگاهی فوقانی</td><td>فهم/معنای کلمات</td><td>آفازی ورنیکه (تکلم روان بی‌معنا)</td></tr>
+      <tr><td>بروکا</td><td>فرونتال پیش‌حرکتی</td><td>بیان حرکتی گفتار</td><td>آفازی حرکتی (فهم سالم، بیان مختل)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>امواج EEG</caption>
+    <thead><tr><th>موج</th><th>فرکانس</th><th>حالت</th></tr></thead>
+    <tbody>
+      <tr><td>آلفا</td><td>8-13 Hz</td><td>بیداری آرام، چشم بسته</td></tr>
+      <tr><td>بتا</td><td>&gt;14 Hz</td><td>تمرکز فعال؛ خواب REM</td></tr>
+      <tr><td>تتا</td><td>4-7 Hz</td><td>کودکان، خواب‌آلودگی</td></tr>
+      <tr><td>دلتا</td><td>&lt;3.5 Hz</td><td>خواب عمیق NREM (۳و۴)، نوزادان</td></tr>
+    </tbody>
+  </table>
+  <p><b class="term">REM</b>: امواج شبیه بیداری، شلی کامل عضلانی، رویا؛ در کودکان &gt;۵۰٪ خواب، در سالمندان کاهش می‌یابد. <b class="term">هیپوکامپ</b>: ثبت حافظهٔ کوتاه‌مدت کلامی.</p>
+
+  <h3 class="sec">سیستم عصبی خودمختار (ANS)</h3>
+  <table>
+    <thead><tr><th></th><th>سوماتیک</th><th>ANS</th></tr></thead>
+    <tbody>
+      <tr><td>نورون</td><td>تک‌نورون Aα میلین‌دار</td><td>دونورونی (پیش‌گره‌ای B + پس‌گره‌ای C)</td></tr>
+      <tr><td>میانجی</td><td>ACh (نیکوتینی)</td><td>ACh پیش‌گره‌ای؛ NE سمپاتیک/ACh پاراسمپاتیک پس‌گره‌ای</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th></th><th>سمپاتیک</th><th>پاراسمپاتیک</th></tr></thead>
+    <tbody>
+      <tr><td>منشأ</td><td>سینه‌ای-کمری (T1-L2)</td><td>جمجمه‌ای-خاجی (زوج ۳،۷،۹،۱۰ + S2-S4)</td></tr>
+      <tr><td>عملکرد</td><td>Fight or Flight: مردمک گشاد، HR↑، برونش گشاد</td><td>Rest and Digest: مردمک تنگ، HR↓، گوارش↑</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quiz">
+    <p>❓ آکسون ردیف دوم در راه ستون خلفی و قدامی-جانبی به‌ترتیب کجا تقاطع می‌کنند؟ <span class="ans">بصل‌النخاع — همان قطعهٔ نخاعی ورود</span></p>
+    <p>❓ انکفالین/دینورفین چگونه درد را مهار می‌کنند؟ <span class="ans">مهار پیش‌سیناپسی آزادسازی مادهٔ P</span></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>جزوهٔ مرور سریع — تجمیع‌شده از ۸ فصل فیزیولوژی پزشکی (سلول، عضله، قلب، گردش خون، گوارش، تنفس، کلیه، غدد، اعصاب) &middot; فصل خون حذف شده است.</footer>
+</main>
+
+<a href="#" class="backtotop" title="بازگشت به بالا">↑</a>
 </body>
 </html>
